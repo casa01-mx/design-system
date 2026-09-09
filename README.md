@@ -82,6 +82,20 @@ Para cambios menores de copy o color se puede editar `index.html` directamente, 
 entonces conviene reflejarlos también en el canvas para que no se pierdan en la
 siguiente regeneración.
 
+## Publicar cambios
+
+El proyecto de Vercel **no está conectado a GitHub**, así que un `git push` no
+despliega solo. Para publicar:
+
+```bash
+python3 build.py          # si tocaste el canvas
+vercel --prod --scope toperty
+```
+
+Conectar el repo requeriría instalar la app de Vercel en la organización
+`casa01-mx` y darle acceso al team de Toperty. Conviene esperar a que exista el
+team de CASA 01 en Vercel y conectarlo ahí.
+
 ## Pendientes conocidos
 
 - **Aprobación del equipo de CASA 01** sobre paleta, tipografía y componentes.
