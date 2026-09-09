@@ -3,9 +3,15 @@
 Fundamentos visuales, componentes y tokens para construir los productos digitales de
 CASA 01. Derivado del Manual de identidad corporativa entregado por IGS.
 
+**→ https://casa01-design-system.vercel.app**
+
 > **Estado: v1.0 — en revisión.** Este documento está publicado para aprobación del
 > equipo de CASA 01. Hasta que se apruebe, los valores pueden cambiar; no se
 > recomienda consumir los tokens en producción todavía.
+
+El sitio está en `noindex` y no se enlaza desde ningún lado: solo llega quien tenga
+el enlace. Hoy vive en el team de Vercel de Toperty de forma temporal, hasta que
+exista el team de CASA 01.
 
 ## Contenido
 
