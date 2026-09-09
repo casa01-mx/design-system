@@ -1,0 +1,6 @@
+# Al preview solo sube el sitio (index.html).
+# El material fuente y de marca vive en el repo, no en la URL pública.
+source/
+brand/
+build.py
+README.md

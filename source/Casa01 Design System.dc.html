@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Faustina:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+  :root{
+    --c01-ink:#182631; --c01-ink-900:#090909; --c01-ink-700:#22323F; --c01-ink-600:#3A4C59;
+    --c01-gray:#5a5a5a; --c01-gray-400:#8A8A8A; --c01-gray-300:#B5B2AF;
+    --c01-line:#D8D3CE; --c01-line-soft:#E7E2DE; --c01-sand:#f2eeeb; --c01-white:#FFFFFF;
+    --c01-orange:#C16017; --c01-orange-600:#A34E10; --c01-orange-700:#8F4410;
+    --c01-orange-100:#F4DFCC; --c01-orange-50:#FBF1E9;
+    --c01-success:#2E7D5B; --c01-warning:#C9A227; --c01-error:#B3261E; --c01-info:#2C5F86;
+    --c01-font-display:'Montserrat',system-ui,sans-serif;
+    --c01-font-text:'Faustina',Georgia,serif;
+  }
+  html{-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#f2eeeb;color:#182631;font-family:'Montserrat',system-ui,sans-serif;text-wrap:pretty}
+  a{color:#A34E10;text-decoration:none}
+  a:hover{color:#8F4410;text-decoration:underline}
+  pre{margin:0}
+  ::selection{background:#F4DFCC;color:#182631}
+  @keyframes c01spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+
+<div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,56px) 120px">
+
+  <header style="padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,72px);display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#8F4410">Sistema de diseño · v1.0 · 2026</span>
+        <div style="font-family:'Montserrat',sans-serif;font-size:clamp(40px,7vw,68px);font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#182631;margin-top:44px">
+          <span>CASA</span>
+          <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+        </div>
+        <p style="max-width:520px;margin:0;font-family:'Faustina',serif;font-size:20px;line-height:1.55;color:#5a5a5a">Fundamentos visuales, componentes y tokens para construir los productos digitales de CASA 01. Derivado del Manual de identidad corporativa.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:22px 26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;min-width:250px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8A8A8A">Frases poder</span>
+        <span style="font-size:19px;font-weight:600;letter-spacing:-0.01em">Inicia tu patrimonio.</span>
+        <span style="font-size:19px;font-weight:600;letter-spacing:-0.01em">El momento es ahora.</span>
+      </div>
+    </div>
+    <nav style="display:flex;flex-wrap:wrap;gap:8px 10px;padding-top:8px;border-top:1px solid #D8D3CE">
+      <a href="#marca" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">01 Marca</a>
+      <a href="#logotipo" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">02 Logotipo</a>
+      <a href="#color" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">03 Color</a>
+      <a href="#tipografia" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">04 Tipografía</a>
+      <a href="#forma" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">05 Espacio y forma</a>
+      <a href="#recurso" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">06 Recurso gráfico</a>
+      <a href="#iconografia" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">07 Iconografía</a>
+      <a href="#componentes" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">08 Componentes</a>
+      <a href="#patrones" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">09 Patrones</a>
+      <a href="#voz" style="font-size:13px;font-weight:600;color:#182631;padding:8px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:999px">10 Tono de voz</a>
+      <a href="#tokens" style="font-size:13px;font-weight:600;color:#FFFFFF;padding:8px 14px;background:#182631;border:1px solid #182631;border-radius:999px">11 Tokens para código</a>
+    </nav>
+  </header>
+
+  <section id="marca" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">01</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Marca</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px">
+      <div style="padding:28px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Idea de marca</span>
+        <p style="margin:0;font-size:16px;font-weight:600;line-height:1.45">El primer paso hacia lo propio.</p>
+        <p style="margin:0;font-family:'Faustina',serif;font-size:17px;line-height:1.6;color:#5a5a5a">CASA 01 es una marca de financiamiento y acompañamiento para personas que desean adquirir su primera vivienda en México. Integra claridad financiera, trato cercano y una experiencia contemporánea.</p>
+      </div>
+      <div style="padding:28px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Propósito</span>
+        <p style="margin:0;font-family:'Faustina',serif;font-size:17px;line-height:1.6;color:#5a5a5a">Acompañar a las personas en el paso decisivo de dejar de rentar para construir patrimonio propio, facilitando una vía clara, confiable y humana hacia su primera vivienda en México.</p>
+      </div>
+      <div style="padding:28px;background:#182631;color:#FFFFFF;border-radius:10px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#F4DFCC">Valores</span>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5">
+          <div><strong style="font-weight:700">Confianza.</strong> <span style="color:#B5B2AF">Explicar con transparencia, actuar con consistencia.</span></div>
+          <div><strong style="font-weight:700">Crecimiento.</strong> <span style="color:#B5B2AF">La vivienda como evolución personal.</span></div>
+          <div><strong style="font-weight:700">Hogar.</strong> <span style="color:#B5B2AF">La dimensión humana detrás de cada decisión financiera.</span></div>
+          <div><strong style="font-weight:700">Futuro.</strong> <span style="color:#B5B2AF">Estabilidad, autonomía y patrimonio de largo plazo.</span></div>
+          <div><strong style="font-weight:700">Ética.</strong> <span style="color:#B5B2AF">Integridad y honestidad en cada trato y contrato.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="logotipo" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">02</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Logotipo</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+      <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+        <div style="padding:56px 32px;display:flex;justify-content:center">
+          <div style="font-size:44px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#182631">
+            <span>CASA</span>
+            <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+          </div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid #E7E2DE;font-size:12px;font-weight:600;color:#5a5a5a">Principal · sobre claro</div>
+      </div>
+      <div style="background:#182631;border:1px solid #182631;border-radius:10px;overflow:hidden">
+        <div style="padding:56px 32px;display:flex;justify-content:center">
+          <div style="font-size:44px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#FFFFFF">
+            <span>CASA</span>
+            <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+          </div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid #3A4C59;font-size:12px;font-weight:600;color:#B5B2AF">Principal · sobre oscuro</div>
+      </div>
+      <div style="background:#C16017;border:1px solid #C16017;border-radius:10px;overflow:hidden">
+        <div style="padding:56px 32px;display:flex;justify-content:center">
+          <div style="font-size:44px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#FFFFFF">
+            <span>CASA</span>
+            <span style="position:relative;display:inline-block;margin-left:0.44em;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #FFFFFF;border-right:0.0824em solid #FFFFFF"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#FFFFFF"></span></span></span>
+          </div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid rgba(255,255,255,0.25);font-size:12px;font-weight:600;color:#FBF1E9">Monocromo · sobre naranja</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+      <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+        <div style="padding:48px 32px;display:flex;justify-content:center">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+            <div style="font-size:38px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#182631">
+              <span>CASA</span>
+              <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+            </div>
+            <div style="font-size:10px;font-weight:400;letter-spacing:0.3em;color:#182631">INICIA TU PATRIMONIO.</div>
+          </div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid #E7E2DE;font-size:12px;font-weight:600;color:#5a5a5a">Con frase poder · centrado bajo el logotipo</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+        <div style="padding:48px 32px;display:flex;justify-content:center;gap:40px;align-items:center">
+          <div style="position:relative;width:96px;height:91px">
+            <div style="position:absolute;inset:0;border-top:5px solid #C16017;border-right:5px solid #C16017"></div>
+            <div style="position:absolute;left:0;top:0;width:5px;height:25px;background:#C16017"></div>
+          </div>
+          <div style="position:relative;width:96px;height:91px;transform:scaleX(-1)">
+            <div style="position:absolute;inset:0;border-top:5px solid #182631;border-right:5px solid #182631"></div>
+            <div style="position:absolute;left:0;top:0;width:5px;height:25px;background:#182631"></div>
+          </div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid #E7E2DE;font-size:12px;font-weight:600;color:#5a5a5a">Isotipo · el marco, aislado y espejado</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:16px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Área de seguridad</span>
+        <div style="position:relative;padding:34px;background:#f2eeeb;border-radius:6px;display:flex;justify-content:center">
+          <div style="position:absolute;inset:16px;border:1px dashed #B5B2AF"></div>
+          <div style="font-size:26px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#182631;position:relative">
+            <span>CASA</span>
+            <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+          </div>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">Margen mínimo libre alrededor del logotipo: <strong style="font-weight:700;color:#182631">1× la altura del marco</strong> arriba y a los lados; 0.5× abajo. Ningún elemento invade esa zona.</p>
+      </div>
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:16px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Tamaño mínimo</span>
+        <div style="display:flex;gap:28px;align-items:flex-end;padding:24px;background:#f2eeeb;border-radius:6px">
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+            <div style="width:75px;font-size:9.2px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#182631">
+              <span>CASA</span>
+              <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+            </div>
+            <span style="font-size:11px;font-weight:600;color:#5a5a5a">75 px · digital</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+            <span style="font-size:11px;font-weight:600;color:#5a5a5a">3 cm · impreso</span>
+          </div>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">En interfaces, el logotipo nunca baja de <strong style="font-weight:700;color:#182631">75 px de ancho</strong>. Para favicon y avatares usa el isotipo solo.</p>
+      </div>
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#B3261E">Usos incorrectos</span>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.5;color:#5a5a5a">
+          <div style="display:flex;gap:10px"><span style="color:#B3261E;font-weight:700">✕</span><span>Invertir, sustituir o suprimir elementos del logotipo.</span></div>
+          <div style="display:flex;gap:10px"><span style="color:#B3261E;font-weight:700">✕</span><span>Mover la frase poder de su posición.</span></div>
+          <div style="display:flex;gap:10px"><span style="color:#B3261E;font-weight:700">✕</span><span>Usar otra paleta de colores.</span></div>
+          <div style="display:flex;gap:10px"><span style="color:#B3261E;font-weight:700">✕</span><span>Alterar proporción, orientación u orden de "CASA" y "01".</span></div>
+          <div style="display:flex;gap:10px"><span style="color:#B3261E;font-weight:700">✕</span><span>Aplicar sombras, contornos o degradados sobre el logotipo.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="color" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">03</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Color</h2>
+    </div>
+
+    <div>
+      <p style="margin:0 0 18px;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Paleta primaria</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px">
+        <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+          <div style="height:130px;background:#182631"></div>
+          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:14px;font-weight:700">Azul Casa</span>
+            <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#182631">#182631</span>
+            <span style="font-size:11.5px;color:#8A8A8A;line-height:1.5">Pantone 433 C<br>RGB 24 · 38 · 49<br>CMYK 51 · 22 · 0 · 81</span>
+          </div>
+        </div>
+        <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+          <div style="height:130px;background:#C16017"></div>
+          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:14px;font-weight:700">Naranja Casa</span>
+            <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#182631">#C16017</span>
+            <span style="font-size:11.5px;color:#8A8A8A;line-height:1.5">Pantone 159 C<br>RGB 193 · 96 · 23<br>CMYK 0 · 50 · 88 · 24</span>
+          </div>
+        </div>
+        <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+          <div style="height:130px;background:#f2eeeb;border-bottom:1px solid #E7E2DE"></div>
+          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:14px;font-weight:700">Arena</span>
+            <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#182631">#F2EEEB</span>
+            <span style="font-size:11.5px;color:#8A8A8A;line-height:1.5">Pantone 663 C<br>RGB 242 · 238 · 235<br>CMYK 0 · 2 · 3 · 5</span>
+          </div>
+        </div>
+        <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+          <div style="height:130px;background:#5a5a5a"></div>
+          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:14px;font-weight:700">Gris</span>
+            <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#182631">#5A5A5A</span>
+            <span style="font-size:11.5px;color:#8A8A8A;line-height:1.5">Pantone 425 C<br>RGB 90 · 90 · 90<br>CMYK 0 · 0 · 0 · 65</span>
+          </div>
+        </div>
+        <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+          <div style="height:130px;background:#090909"></div>
+          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:5px">
+            <span style="font-size:14px;font-weight:700">Negro</span>
+            <span style="font-family:ui-monospace,monospace;font-size:12.5px;color:#182631">#090909</span>
+            <span style="font-size:11.5px;color:#8A8A8A;line-height:1.5">Pantone Black 6 C<br>RGB 9 · 9 · 9<br>CMYK 1 · 1 · 1 · 97</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Escalas de interfaz</p>
+      <p style="margin:0 0 18px;font-size:13.5px;line-height:1.6;color:#5a5a5a;max-width:640px">Derivadas de la paleta primaria para cubrir estados, bordes y superficies. No introducir matices fuera de estas escalas.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <span style="font-size:12px;font-weight:700;color:#5a5a5a">Naranja</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+            <div style="flex:1 1 110px;min-width:110px"><div style="height:52px;background:#FBF1E9;border:1px solid #E7E2DE;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">50 · #FBF1E9</span></div>
+            <div style="flex:1 1 110px;min-width:110px"><div style="height:52px;background:#F4DFCC;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">100 · #F4DFCC</span></div>
+            <div style="flex:1 1 110px;min-width:110px"><div style="height:52px;background:#C16017;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">500 · #C16017</span></div>
+            <div style="flex:1 1 110px;min-width:110px"><div style="height:52px;background:#A34E10;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">600 · #A34E10</span></div>
+            <div style="flex:1 1 110px;min-width:110px"><div style="height:52px;background:#8F4410;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">700 · #8F4410</span></div>
+          </div>
+        </div>
+        <div>
+          <span style="font-size:12px;font-weight:700;color:#5a5a5a">Neutros</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">0 · #FFFFFF</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#f2eeeb;border:1px solid #E7E2DE;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">50 · #F2EEEB</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#E7E2DE;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">100 · #E7E2DE</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#D8D3CE;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">200 · #D8D3CE</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#B5B2AF;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">300 · #B5B2AF</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#8A8A8A;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">400 · #8A8A8A</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#5a5a5a;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">500 · #5A5A5A</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#3A4C59;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">600 · #3A4C59</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#22323F;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">700 · #22323F</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#182631;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">800 · #182631</span></div>
+            <div style="flex:1 1 96px;min-width:96px"><div style="height:52px;background:#090909;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">900 · #090909</span></div>
+          </div>
+        </div>
+        <div>
+          <span style="font-size:12px;font-weight:700;color:#5a5a5a">Semánticos</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+            <div style="flex:1 1 130px;min-width:130px"><div style="height:52px;background:#2E7D5B;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">éxito · #2E7D5B</span></div>
+            <div style="flex:1 1 130px;min-width:130px"><div style="height:52px;background:#C9A227;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">alerta · #C9A227</span></div>
+            <div style="flex:1 1 130px;min-width:130px"><div style="height:52px;background:#B3261E;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">error · #B3261E</span></div>
+            <div style="flex:1 1 130px;min-width:130px"><div style="height:52px;background:#2C5F86;border-radius:6px"></div><span style="display:block;margin-top:6px;font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">info · #2C5F86</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Proporción de uso</span>
+        <div style="display:flex;height:34px;border-radius:6px;overflow:hidden;font-size:10px;font-weight:700;color:#FFFFFF">
+          <div style="flex:60;background:#f2eeeb;color:#182631;display:flex;align-items:center;justify-content:center">60 Arena / Blanco</div>
+          <div style="flex:28;background:#182631;display:flex;align-items:center;justify-content:center">28 Azul</div>
+          <div style="flex:12;background:#C16017;display:flex;align-items:center;justify-content:center">12 Naranja</div>
+        </div>
+        <p style="margin:0;font-size:13.5px;line-height:1.6;color:#5a5a5a">El fondo dominante es arena o blanco. El azul estructura (headers, footers, bloques oscuros). El naranja es acento: CTA, iconos, el marco y datos clave. Nunca dominar con naranja.</p>
+      </div>
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Pares de contraste</span>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#182631;border-radius:6px"><span style="font-size:13px;color:#FFFFFF;font-weight:600">Blanco sobre azul</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#B5B2AF">13.5:1 ✓ AAA</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f2eeeb;border-radius:6px"><span style="font-size:13px;color:#182631;font-weight:600">Azul sobre arena</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">12.4:1 ✓ AAA</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:6px"><span style="font-size:13px;color:#A34E10;font-weight:600">Naranja 600 sobre blanco</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#5a5a5a">5.7:1 ✓ AA</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#C16017;border-radius:6px"><span style="font-size:13px;color:#FFFFFF;font-weight:600">Blanco sobre naranja 500</span><span style="font-family:ui-monospace,monospace;font-size:11px;color:#FBF1E9">4.2:1 · sólo ≥16 px</span></div>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">Para texto naranja sobre claro usa <strong style="font-weight:700;color:#182631">Naranja 600</strong>. El Naranja 500 de marca se reserva para superficies, iconos y texto de 16 px o más en peso 600.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tipografia" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">04</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Tipografía</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+      <div style="padding:30px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em">Gotham</span>
+          <span style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8F4410">Principal</span>
+        </div>
+        <div style="font-size:34px;font-weight:500;letter-spacing:-0.01em;line-height:1.1">Aa Bb Cc 01234</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:14px">
+          <span style="font-weight:300">Light 300 — El momento es ahora.</span>
+          <span style="font-weight:700">Bold 700 — El momento es ahora.</span>
+          <span style="font-weight:900">Black 900 — El momento es ahora.</span>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">Toda la interfaz: titulares, navegación, botones, etiquetas, tablas, cifras. Pesos permitidos: Light, Regular, Medium, Semibold, Bold, Black.</p>
+        <div style="padding:12px 14px;background:#FBF1E9;border-left:none;border:1px solid #F4DFCC;border-radius:6px;font-size:12.5px;line-height:1.55;color:#8F4410"><strong style="font-weight:700">Sustitución en web:</strong> Gotham es licencia comercial. En este sistema se usa <strong style="font-weight:700">Montserrat</strong> (Google Fonts) como sustituto geométrico. Si compran licencia web de Gotham, reemplazar la variable <span style="font-family:ui-monospace,monospace">--c01-font-display</span>.</div>
+      </div>
+      <div style="padding:30px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <span style="font-family:'Faustina',serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">Faustina</span>
+          <span style="font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8F4410">Secundaria</span>
+        </div>
+        <div style="font-family:'Faustina',serif;font-size:36px;font-weight:500;line-height:1.1">Aa Bb Cc 01234</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-family:'Faustina',serif;font-size:16px">
+          <span style="font-weight:300">Light 300 — Inicia tu patrimonio.</span>
+          <span style="font-weight:400">Regular 400 — Inicia tu patrimonio.</span>
+          <span style="font-weight:700">Bold 700 — Inicia tu patrimonio.</span>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">Textos que complementan: párrafos largos, artículos, testimonios, citas, subtítulos editoriales. Nunca en botones, tablas ni cifras.</p>
+        <div style="padding:12px 14px;background:#f2eeeb;border:1px solid #E7E2DE;border-radius:6px;font-size:12.5px;line-height:1.55;color:#5a5a5a">Faustina está disponible en Google Fonts, sin sustitución.</div>
+      </div>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+      <div style="padding:18px 24px;border-bottom:1px solid #E7E2DE;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Escala tipográfica</span>
+        <span style="font-size:12px;color:#8A8A8A">Base 16 px · escala 1.25 · valores desktop</span>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:68px;font-weight:700;letter-spacing:-0.03em;line-height:1.18;min-width:0">Tu primera casa</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">display-xl<br>68 / 1.05 / -0.03em / 700</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:48px;font-weight:700;letter-spacing:-0.025em;line-height:1.18;min-width:0">Tu primera casa</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">display<br>48 / 1.1 / -0.025em / 700</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:34px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;min-width:0">Título de sección</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">h1<br>34 / 1.2 / -0.02em / 600</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:26px;font-weight:600;letter-spacing:-0.015em;line-height:1.25;min-width:0">Subtítulo de bloque</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">h2<br>26 / 1.25 / -0.015em / 600</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:20px;font-weight:600;letter-spacing:-0.01em;line-height:1.3;min-width:0">Título de tarjeta</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">h3<br>20 / 1.3 / -0.01em / 600</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:17px;font-weight:600;line-height:1.35;min-width:0">Encabezado menor</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">h4<br>17 / 1.35 / 0 / 600</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-family:'Faustina',serif;font-size:20px;font-weight:400;line-height:1.6;color:#5a5a5a;min-width:0">Te guiamos paso a paso para que tomes decisiones informadas.</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">lead · Faustina<br>20 / 1.6 / 0 / 400</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:16px;font-weight:400;line-height:1.6;min-width:0">Cuerpo de interfaz: formularios, listas, descripciones cortas.</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">body<br>16 / 1.6 / 0 / 400</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:14px;font-weight:400;line-height:1.55;color:#5a5a5a;min-width:0">Texto secundario, ayudas de campo y metadatos.</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">body-sm<br>14 / 1.55 / 0 / 400</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;border-bottom:1px solid #E7E2DE;align-items:center">
+          <div style="font-size:12px;font-weight:400;line-height:1.5;color:#8A8A8A;min-width:0">Notas legales, disclaimers de simulación, pies de tabla.</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">caption<br>12 / 1.5 / 0 / 400</div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;padding:20px 24px;align-items:center">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410;min-width:0">Etiqueta de sección</div>
+          <div style="font-family:ui-monospace,monospace;font-size:11.5px;color:#5a5a5a;line-height:1.6">overline<br>11 / 1.4 / 0.18em / 700 · MAYÚS</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+      <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#2E7D5B">Sí</span>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#5a5a5a">
+          <li>Gotham/Montserrat para todo lo funcional.</li>
+          <li>Faustina para leer largo y para citas.</li>
+          <li>Tracking negativo en titulares grandes.</li>
+          <li>Cifras siempre en Gotham, tabulares en tablas.</li>
+          <li>Mayúsculas con tracking 0.18em sólo en overlines.</li>
+        </ul>
+      </div>
+      <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#B3261E">No</span>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#5a5a5a">
+          <li>Mezclar una tercera familia tipográfica.</li>
+          <li>Faustina en botones, chips o tablas.</li>
+          <li>Cursivas en interfaz (sólo en citas editoriales).</li>
+          <li>Texto en mayúsculas en párrafos.</li>
+          <li>Cuerpo por debajo de 14 px en producto.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="forma" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">05</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Espacio y forma</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:16px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Espaciado · base 4</span>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">1 · 4px</span><div style="height:12px;width:4px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">2 · 8px</span><div style="height:12px;width:8px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">3 · 12px</span><div style="height:12px;width:12px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">4 · 16px</span><div style="height:12px;width:16px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">5 · 20px</span><div style="height:12px;width:20px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">6 · 24px</span><div style="height:12px;width:24px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">8 · 32px</span><div style="height:12px;width:32px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">10 · 40px</span><div style="height:12px;width:40px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">12 · 48px</span><div style="height:12px;width:48px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">16 · 64px</span><div style="height:12px;width:64px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">20 · 80px</span><div style="height:12px;width:80px;background:#C16017;border-radius:2px"></div></div>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A;width:58px">24 · 96px</span><div style="height:12px;width:96px;background:#C16017;border-radius:2px"></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Radios</span>
+          <div style="display:flex;flex-wrap:wrap;gap:14px">
+            <div style="display:flex;flex-direction:column;gap:7px;align-items:center"><div style="width:56px;height:56px;background:#f2eeeb;border:1px solid #D8D3CE;border-radius:4px"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">xs 4</span></div>
+            <div style="display:flex;flex-direction:column;gap:7px;align-items:center"><div style="width:56px;height:56px;background:#f2eeeb;border:1px solid #D8D3CE;border-radius:6px"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">sm 6</span></div>
+            <div style="display:flex;flex-direction:column;gap:7px;align-items:center"><div style="width:56px;height:56px;background:#f2eeeb;border:1px solid #D8D3CE;border-radius:10px"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">md 10</span></div>
+            <div style="display:flex;flex-direction:column;gap:7px;align-items:center"><div style="width:56px;height:56px;background:#f2eeeb;border:1px solid #D8D3CE;border-radius:14px"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">lg 14</span></div>
+            <div style="display:flex;flex-direction:column;gap:7px;align-items:center"><div style="width:56px;height:56px;background:#f2eeeb;border:1px solid #D8D3CE;border-radius:20px"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">xl 20</span></div>
+            <div style="display:flex;flex-direction:column;gap:7px;align-items:center"><div style="width:56px;height:56px;background:#f2eeeb;border:1px solid #D8D3CE;border-radius:999px"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">pill</span></div>
+          </div>
+          <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">Botones y campos: <strong style="font-weight:700;color:#182631">sm 6</strong>. Tarjetas y contenedores: <strong style="font-weight:700;color:#182631">md 10</strong>. Bloques grandes e imágenes: <strong style="font-weight:700;color:#182631">lg 14 / xl 20</strong>. Pill sólo en chips, badges y avatares. El marco de marca nunca se redondea.</p>
+        </div>
+        <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Sombras · discretas</span>
+          <div style="display:flex;flex-wrap:wrap;gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div style="width:88px;height:56px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:8px"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">none</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div style="width:88px;height:56px;background:#FFFFFF;border-radius:8px;box-shadow:0 1px 2px rgba(24,38,49,0.07)"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">sm</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div style="width:88px;height:56px;background:#FFFFFF;border-radius:8px;box-shadow:0 4px 16px rgba(24,38,49,0.08)"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">md</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div style="width:88px;height:56px;background:#FFFFFF;border-radius:8px;box-shadow:0 12px 32px rgba(24,38,49,0.12)"></div><span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#8A8A8A">lg</span></div>
+          </div>
+          <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">La marca es plana. Por defecto las tarjetas usan borde <span style="font-family:ui-monospace,monospace">1px #E7E2DE</span> sin sombra. <strong style="font-weight:700;color:#182631">md</strong> para elementos elevados (dropdowns, popovers), <strong style="font-weight:700;color:#182631">lg</strong> sólo para modales y el botón flotante.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
+      <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Contenedores</span>
+        <div style="font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.9;color:#5a5a5a">
+          page &nbsp;&nbsp;&nbsp;1280<br>content 1120<br>narrow &nbsp;880<br>prose &nbsp;&nbsp;680<br>form &nbsp;&nbsp;&nbsp;520
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">Padding lateral: 20px móvil, 32px tablet, 56px desktop.</p>
+      </div>
+      <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Breakpoints</span>
+        <div style="font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.9;color:#5a5a5a">
+          sm &nbsp;640<br>md &nbsp;768<br>lg &nbsp;1024<br>xl &nbsp;1280<br>2xl 1536
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">Mobile-first. Todo producto de CASA 01 se diseña primero a 375px.</p>
+      </div>
+      <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Movimiento</span>
+        <div style="font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.9;color:#5a5a5a">
+          fast &nbsp;120ms<br>base &nbsp;200ms<br>slow &nbsp;320ms<br>ease cubic-bezier(<br>&nbsp;0.2, 0, 0, 1)
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5a5a5a">Serena: fades y desplazamientos cortos (≤12px). Sin rebotes, sin escalas grandes, sin parpadeos.</p>
+      </div>
+      <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Estados</span>
+        <div style="font-size:13px;line-height:1.7;color:#5a5a5a">
+          <strong style="font-weight:700;color:#182631">Hover:</strong> un paso más oscuro (500→600).<br>
+          <strong style="font-weight:700;color:#182631">Active:</strong> 600→700, sin escala.<br>
+          <strong style="font-weight:700;color:#182631">Focus:</strong> anillo 2px #C16017 con offset 2px.<br>
+          <strong style="font-weight:700;color:#182631">Disabled:</strong> opacidad 0.45, cursor not-allowed.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recurso" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">06</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Recurso gráfico · el marco</h2>
+    </div>
+    <p style="margin:0;max-width:700px;font-family:'Faustina',serif;font-size:19px;line-height:1.6;color:#5a5a5a">El marco del logotipo se extrae como elemento gráfico autónomo. Es la firma visual de CASA 01: sugiere el umbral de una casa y enmarca lo que importa. Siempre trazo, nunca relleno; siempre en ángulo recto.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+      <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+        <div style="padding:36px;background:#f2eeeb;position:relative;min-height:150px">
+          <div style="position:absolute;left:24px;top:24px;width:56px;height:52px"><div style="position:absolute;inset:0;border-top:3px solid #C16017;border-right:3px solid #C16017"></div><div style="position:absolute;left:0;top:0;width:3px;height:14px;background:#C16017"></div></div>
+          <div style="margin-top:52px;font-size:22px;font-weight:600;letter-spacing:-0.02em;max-width:220px;line-height:1.25">Marco de apertura de sección</div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid #E7E2DE;font-size:12px;font-weight:600;color:#5a5a5a">Ancla de titular · arriba a la izquierda</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+        <div style="padding:36px;background:#182631;position:relative;min-height:150px;overflow:hidden">
+          <div style="position:absolute;right:-14px;bottom:-14px;width:120px;height:110px;transform:scaleY(-1)"><div style="position:absolute;inset:0;border-top:3px solid #C16017;border-right:3px solid #C16017"></div><div style="position:absolute;left:0;top:0;width:3px;height:28px;background:#C16017"></div></div>
+          <div style="font-size:22px;font-weight:600;letter-spacing:-0.02em;color:#FFFFFF;max-width:200px;line-height:1.25">Cierre de bloque oscuro</div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid #E7E2DE;font-size:12px;font-weight:600;color:#5a5a5a">Sangrado decorativo · esquina opuesta</div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+        <div style="padding:30px 36px;background:#f2eeeb;min-height:150px;display:flex;align-items:center">
+          <div style="position:relative;padding:18px 22px 18px 26px">
+            <div style="position:absolute;left:0;top:0;width:34px;height:100%;border-left:2px solid #C16017;border-top:2px solid #C16017;border-bottom:2px solid #C16017"></div>
+            <p style="margin:0;font-family:'Faustina',serif;font-size:16px;line-height:1.6;color:#182631">Gracias a CASA 01 entendimos todo el proceso y encontramos el crédito perfecto para nosotros.</p>
+          </div>
+        </div>
+        <div style="padding:12px 18px;border-top:1px solid #E7E2DE;font-size:12px;font-weight:600;color:#5a5a5a">Corchete de cita · testimonios</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+      <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#2E7D5B">Sí</span>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#5a5a5a">
+          <li>Grosor de trazo proporcional: 2–3px en interfaz, 8% de la altura del marco en grandes formatos.</li>
+          <li>Máximo dos marcos por pantalla.</li>
+          <li>Naranja sobre claro; naranja o blanco sobre azul.</li>
+          <li>Puede rotarse en múltiplos de 90° o espejarse.</li>
+        </ul>
+      </div>
+      <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#B3261E">No</span>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#5a5a5a">
+          <li>Rellenarlo de color o usarlo como contenedor de fondo.</li>
+          <li>Rotarlo en ángulos libres o deformarlo.</li>
+          <li>Repetirlo como patrón o textura.</li>
+          <li>Colocarlo encima de texto o rostros.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="iconografia" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">07</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Iconografía</h2>
+    </div>
+    <p style="margin:0;max-width:700px;font-size:15px;line-height:1.7;color:#5a5a5a">Iconos <strong style="font-weight:700;color:#182631">lineales</strong>, trazo uniforme, esquinas ligeramente redondeadas. Librería estándar: <strong style="font-weight:700;color:#182631">Lucide</strong> (<span style="font-family:ui-monospace,monospace;font-size:13px">lucide-react</span>), trazo 1.75, tamaños 16 / 20 / 24 / 32. Nunca iconos sólidos, nunca multicolor, nunca emoji en producto.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:18px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Set base del producto</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:16px">
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="house" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">house</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="key-round" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">key-round</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="file-text" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">file-text</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="calculator" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">calculator</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="shield-check" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">shield-check</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="users" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">users</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="clipboard-list" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">clipboard-list</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="wallet" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">wallet</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="trending-up" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">trending-up</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="calendar-days" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">calendar-days</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="message-circle" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">message-circle</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="phone" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">phone</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="arrow-right" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">arrow-right</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="check-circle-2" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">check-circle-2</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="upload" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">upload</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center"><i data-lucide="building-2" style="width:26px;height:26px;color:#182631;stroke-width:1.75"></i><span style="font-size:10.5px;color:#8A8A8A">building-2</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Contenedores de icono</span>
+          <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div style="width:64px;height:64px;border-radius:999px;background:#FBF1E9;border:1px solid #F4DFCC;display:flex;align-items:center;justify-content:center"><i data-lucide="file-text" style="width:28px;height:28px;color:#C16017;stroke-width:1.75"></i></div><span style="font-size:10.5px;color:#8A8A8A">feature · claro</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div style="width:64px;height:64px;border-radius:999px;background:#182631;display:flex;align-items:center;justify-content:center"><i data-lucide="users" style="width:28px;height:28px;color:#FFFFFF;stroke-width:1.75"></i></div><span style="font-size:10.5px;color:#8A8A8A">paso · azul</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div style="width:64px;height:64px;border-radius:999px;background:#C16017;display:flex;align-items:center;justify-content:center"><i data-lucide="calculator" style="width:28px;height:28px;color:#FFFFFF;stroke-width:1.75"></i></div><span style="font-size:10.5px;color:#8A8A8A">paso activo</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center"><div style="width:44px;height:44px;border-radius:8px;background:#f2eeeb;border:1px solid #E7E2DE;display:flex;align-items:center;justify-content:center"><i data-lucide="wallet" style="width:20px;height:20px;color:#182631;stroke-width:1.75"></i></div><span style="font-size:10.5px;color:#8A8A8A">lista · cuadrado</span></div>
+          </div>
+        </div>
+        <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Reglas</span>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#5a5a5a">
+            <li>Un icono nunca sustituye una etiqueta en formularios o CRM.</li>
+            <li>Alinear el icono al centro óptico del texto, no a su caja.</li>
+            <li>Naranja sólo si el icono es el foco de la tarjeta; si no, azul o gris 500.</li>
+            <li>Iconos de marca de terceros (WhatsApp, Google) conservan su forma oficial en monocromo.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="componentes" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">08</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Componentes</h2>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+      <div style="padding:18px 24px;border-bottom:1px solid #E7E2DE;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:baseline">
+        <span style="font-size:15px;font-weight:700">Botones</span>
+        <span style="font-family:ui-monospace,monospace;font-size:11.5px;color:#8A8A8A">variant · size · icon · state</span>
+      </div>
+      <div style="padding:26px;display:flex;flex-direction:column;gap:26px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Variantes</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#C16017;color:#FFFFFF;border:1px solid #C16017;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;transition:background 200ms cubic-bezier(0.2,0,0,1)" style-hover="background:#A34E10;border-color:#A34E10" style-active="background:#8F4410;border-color:#8F4410">Quiero comprar mi casa<i data-lucide="arrow-right" style="width:17px;height:17px;stroke-width:2"></i></button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:transparent;color:#182631;border:1px solid #182631;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;transition:background 200ms" style-hover="background:#182631;color:#FFFFFF">Conoce cómo funciona</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#182631;color:#FFFFFF;border:1px solid #182631;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;transition:background 200ms" style-hover="background:#22323F">Ingresar</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 18px;height:46px;background:transparent;color:#182631;border:1px solid transparent;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;transition:background 200ms" style-hover="background:#f2eeeb">Cancelar</button>
+            <a href="#componentes" style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;color:#A34E10;text-decoration:none;border-bottom:1px solid #F4DFCC;padding-bottom:2px" style-hover="border-bottom-color:#A34E10;text-decoration:none">Ver desglose completo<i data-lucide="arrow-right" style="width:15px;height:15px;stroke-width:2"></i></a>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:22px;font-family:ui-monospace,monospace;font-size:11px;color:#8A8A8A">
+            <span>primary</span><span>secondary</span><span>dark</span><span>ghost</span><span>link</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid #E7E2DE">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Tamaños</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:7px;padding:0 14px;height:34px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer">Small · 34</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:8px;padding:0 18px;height:40px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer">Medium · 40</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">Large · 46</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:10px;padding:0 28px;height:54px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer">XLarge · 54</button>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:#8A8A8A">En móvil el área táctil mínima es 44px: usa Large o Medium con padding vertical extra.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid #E7E2DE">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Estados e iconos</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#A34E10;color:#FFFFFF;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">Hover</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;outline:2px solid #C16017;outline-offset:2px">Focus</button>
+            <button disabled="disabled" style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:15px;font-weight:600;opacity:0.45;cursor:not-allowed">Disabled</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:progress"><i data-lucide="loader-circle" style="width:17px;height:17px;stroke-width:2;animation:c01spin 900ms linear infinite"></i>Enviando</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;background:transparent;color:#182631;border:1px solid #D8D3CE;border-radius:6px;cursor:pointer" style-hover="background:#f2eeeb"><i data-lucide="phone" style="width:19px;height:19px;stroke-width:1.75"></i></button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;background:#182631;color:#FFFFFF;border:none;border-radius:999px;cursor:pointer"><i data-lucide="message-circle" style="width:19px;height:19px;stroke-width:1.75"></i></button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#B3261E;color:#FFFFFF;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">Rechazar solicitud</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid #E7E2DE">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Sobre fondo azul</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:24px;background:#182631;border-radius:8px">
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">Comienza hoy</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.55);border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">Hablar con un asesor</button>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 22px;height:46px;background:#FFFFFF;color:#182631;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">Iniciar solicitud</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+      <div style="padding:18px 24px;border-bottom:1px solid #E7E2DE;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:baseline">
+        <span style="font-size:15px;font-weight:700">Formularios</span>
+        <span style="font-family:ui-monospace,monospace;font-size:11.5px;color:#8A8A8A">altura 46 · radio 6 · borde #D8D3CE</span>
+      </div>
+      <div style="padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:26px">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label style="font-size:13px;font-weight:600;color:#182631">Nombre completo</label>
+            <input type="text" placeholder="Como aparece en tu identificación" style="font-family:'Montserrat',sans-serif;height:46px;padding:0 14px;border:1px solid #D8D3CE;border-radius:6px;font-size:15px;color:#182631;background:#FFFFFF;outline:none" style-focus="border-color:#C16017;box-shadow:0 0 0 3px rgba(193,96,23,0.14)">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label style="font-size:13px;font-weight:600;color:#182631">Ingreso mensual neto</label>
+            <div style="display:flex;align-items:center;height:46px;border:1px solid #D8D3CE;border-radius:6px;overflow:hidden;background:#FFFFFF">
+              <span style="padding:0 12px;font-size:15px;font-weight:600;color:#5a5a5a;background:#f2eeeb;height:100%;display:flex;align-items:center;border-right:1px solid #D8D3CE">MXN</span>
+              <input type="text" value="35,000" style="font-family:'Montserrat',sans-serif;flex:1;min-width:0;border:none;outline:none;padding:0 14px;font-size:15px;font-weight:600;color:#182631">
+            </div>
+            <span style="font-size:12px;color:#8A8A8A">Suma ingresos comprobables de todos los solicitantes.</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label style="font-size:13px;font-weight:600;color:#182631">Estado</label>
+            <div style="position:relative;display:flex;align-items:center">
+              <select style="font-family:'Montserrat',sans-serif;appearance:none;width:100%;height:46px;padding:0 40px 0 14px;border:1px solid #D8D3CE;border-radius:6px;font-size:15px;color:#182631;background:#FFFFFF;outline:none;cursor:pointer">
+                <option>Ciudad de México</option>
+                <option>Jalisco</option>
+                <option>Nuevo León</option>
+                <option>Querétaro</option>
+              </select>
+              <i data-lucide="chevron-down" style="position:absolute;right:14px;width:18px;height:18px;color:#5a5a5a;stroke-width:1.75;pointer-events:none"></i>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label style="font-size:13px;font-weight:600;color:#182631">Correo electrónico</label>
+            <input type="text" value="mariana@correo" style="font-family:'Montserrat',sans-serif;height:46px;padding:0 14px;border:1px solid #B3261E;border-radius:6px;font-size:15px;color:#182631;background:#FFFFFF;outline:none;box-shadow:0 0 0 3px rgba(179,38,30,0.12)">
+            <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#B3261E"><i data-lucide="alert-circle" style="width:14px;height:14px;stroke-width:2"></i>Escribe un correo válido, por ejemplo nombre@dominio.com</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label style="font-size:13px;font-weight:600;color:#8A8A8A">CURP</label>
+            <input type="text" value="Se completa al validar tu identidad" disabled="disabled" style="font-family:'Montserrat',sans-serif;height:46px;padding:0 14px;border:1px solid #E7E2DE;border-radius:6px;font-size:15px;color:#8A8A8A;background:#f2eeeb;cursor:not-allowed">
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label style="font-size:13px;font-weight:600;color:#182631">Cuéntanos tu situación</label>
+            <textarea rows="3" placeholder="Opcional" style="font-family:'Montserrat',sans-serif;padding:12px 14px;border:1px solid #D8D3CE;border-radius:6px;font-size:15px;color:#182631;background:#FFFFFF;outline:none;resize:vertical;line-height:1.55"></textarea>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <span style="font-size:13px;font-weight:600;color:#182631">¿Cómo prefieres que te contactemos?</span>
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer"><span style="width:18px;height:18px;border-radius:999px;border:5px solid #C16017;background:#FFFFFF;flex:none;box-sizing:border-box"></span>WhatsApp</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer"><span style="width:18px;height:18px;border-radius:999px;border:1px solid #B5B2AF;background:#FFFFFF;flex:none;box-sizing:border-box"></span>Llamada telefónica</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer"><span style="width:18px;height:18px;border-radius:999px;border:1px solid #B5B2AF;background:#FFFFFF;flex:none;box-sizing:border-box"></span>Correo electrónico</label>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;cursor:pointer"><span style="width:18px;height:18px;border-radius:4px;background:#C16017;flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px"><i data-lucide="check" style="width:13px;height:13px;color:#FFFFFF;stroke-width:3"></i></span>Acepto el aviso de privacidad</label>
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;cursor:pointer;color:#5a5a5a"><span style="width:18px;height:18px;border-radius:4px;border:1px solid #B5B2AF;background:#FFFFFF;flex:none;margin-top:1px;box-sizing:border-box"></span>Quiero recibir guías y novedades</label>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;background:#f2eeeb;border-radius:6px">
+            <span style="font-size:14px;font-weight:600">Notificaciones por WhatsApp</span>
+            <span style="width:44px;height:24px;border-radius:999px;background:#C16017;position:relative;flex:none"><span style="position:absolute;top:3px;left:23px;width:18px;height:18px;border-radius:999px;background:#FFFFFF"></span></span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>Plazo del crédito</span><span style="color:#A34E10">20 años</span></div>
+            <div style="position:relative;height:6px;border-radius:999px;background:#E7E2DE">
+              <div style="position:absolute;left:0;top:0;height:6px;width:60%;border-radius:999px;background:#C16017"></div>
+              <div style="position:absolute;left:60%;top:-6px;width:18px;height:18px;border-radius:999px;background:#FFFFFF;border:2px solid #C16017;margin-left:-9px"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#8A8A8A"><span>5 años</span><span>30 años</span></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <span style="font-size:13px;font-weight:600;color:#182631">Comprobante de ingresos</span>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px;border:1px dashed #B5B2AF;border-radius:6px;background:#FFFFFF;text-align:center">
+              <i data-lucide="upload" style="width:22px;height:22px;color:#C16017;stroke-width:1.75"></i>
+              <span style="font-size:14px;font-weight:600">Arrastra tus archivos o <span style="color:#A34E10">búscalos</span></span>
+              <span style="font-size:12px;color:#8A8A8A">PDF, JPG o PNG · máximo 10 MB</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid #E7E2DE;border-radius:6px">
+              <span style="display:flex;align-items:center;gap:9px;font-size:13.5px;min-width:0"><i data-lucide="file-text" style="width:16px;height:16px;color:#5a5a5a;stroke-width:1.75;flex:none"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">recibo-nomina-agosto.pdf</span></span>
+              <i data-lucide="x" style="width:16px;height:16px;color:#8A8A8A;stroke-width:2;flex:none;cursor:pointer"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+      <div style="padding:18px 24px;border-bottom:1px solid #E7E2DE;font-size:15px;font-weight:700">Tarjetas</div>
+      <div style="padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;background:#f2eeeb">
+        <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+          <div style="width:52px;height:52px;border-radius:999px;background:#FBF1E9;border:1px solid #F4DFCC;display:flex;align-items:center;justify-content:center"><i data-lucide="file-text" style="width:24px;height:24px;color:#C16017;stroke-width:1.75"></i></div>
+          <span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">Claridad financiera</span>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#5a5a5a">Entendemos tu situación y te mostramos opciones reales desde el inicio.</p>
+          <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#B5B2AF;margin-top:auto">FeatureCard</span>
+        </div>
+        <div style="padding:24px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#8A8A8A">Puedes comprar hasta</span>
+          <span style="font-size:32px;font-weight:700;letter-spacing:-0.03em;color:#C16017;font-variant-numeric:tabular-nums">$1,320,000</span>
+          <div style="display:flex;align-items:center;gap:7px;font-size:13px;color:#2E7D5B;font-weight:600"><i data-lucide="trending-up" style="width:15px;height:15px;stroke-width:2"></i>+8% vs. tu estimación inicial</div>
+          <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#B5B2AF;margin-top:auto">StatCard</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;display:flex;flex-direction:column">
+          <div style="height:120px;background:#E7E2DE;display:flex;align-items:center;justify-content:center;color:#8A8A8A;font-size:11.5px;font-weight:600;letter-spacing:0.08em">IMAGEN 16:10</div>
+          <div style="padding:18px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+              <span style="font-size:16px;font-weight:600;letter-spacing:-0.01em">Residencial Altavista</span>
+              <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#FBF1E9;color:#8F4410;white-space:nowrap">Disponible</span>
+            </div>
+            <span style="font-size:13.5px;color:#5a5a5a">Querétaro, Qro. · 2 rec · 78 m²</span>
+            <span style="font-size:19px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">$2,450,000</span>
+            <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#B5B2AF">PropertyCard</span>
+          </div>
+        </div>
+        <div style="padding:24px;background:#182631;border-radius:10px;display:flex;flex-direction:column;gap:14px;color:#FFFFFF">
+          <p style="margin:0;font-family:'Faustina',serif;font-size:16px;line-height:1.6">Gracias a CASA 01 entendimos todo el proceso. Hoy estamos en nuestra casa.</p>
+          <div style="display:flex;align-items:center;gap:11px">
+            <span style="width:38px;height:38px;border-radius:999px;background:#3A4C59;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">MC</span>
+            <span style="display:flex;flex-direction:column"><span style="font-size:13.5px;font-weight:600">Mariana y Carlos</span><span style="font-size:12px;color:#B5B2AF">Querétaro, Qro.</span></span>
+          </div>
+          <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#5a5a5a;margin-top:auto">TestimonialCard</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+      <div style="padding:18px 24px;border-bottom:1px solid #E7E2DE;font-size:15px;font-weight:700">Etiquetas y estados</div>
+      <div style="padding:26px;display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Badges de estado · CRM y portal</span>
+          <div style="display:flex;flex-wrap:wrap;gap:9px">
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#FBF1E9;color:#8F4410;font-size:12px;font-weight:700"><span style="width:6px;height:6px;border-radius:999px;background:#C16017"></span>Nuevo lead</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#EAF1F6;color:#2C5F86;font-size:12px;font-weight:700"><span style="width:6px;height:6px;border-radius:999px;background:#2C5F86"></span>En revisión</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#EAF3EE;color:#2E7D5B;font-size:12px;font-weight:700"><span style="width:6px;height:6px;border-radius:999px;background:#2E7D5B"></span>Aprobado</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#FAF3DC;color:#8A6D0B;font-size:12px;font-weight:700"><span style="width:6px;height:6px;border-radius:999px;background:#C9A227"></span>Documentos pendientes</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#FAECEB;color:#B3261E;font-size:12px;font-weight:700"><span style="width:6px;height:6px;border-radius:999px;background:#B3261E"></span>Rechazado</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#E7E2DE;color:#5a5a5a;font-size:12px;font-weight:700"><span style="width:6px;height:6px;border-radius:999px;background:#8A8A8A"></span>Inactivo</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #E7E2DE">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Chips · filtros</span>
+          <div style="display:flex;flex-wrap:wrap;gap:9px">
+            <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#182631;color:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer">Todos</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#FFFFFF;border:1px solid #D8D3CE;color:#182631;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#f2eeeb">CDMX</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#FFFFFF;border:1px solid #D8D3CE;color:#182631;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#f2eeeb">Querétaro</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#FBF1E9;border:1px solid #C16017;color:#8F4410;font-size:13px;font-weight:600;cursor:pointer">Monterrey<i data-lucide="x" style="width:13px;height:13px;stroke-width:2.5"></i></span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #E7E2DE">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Avatares</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <span style="width:32px;height:32px;border-radius:999px;background:#182631;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">MC</span>
+            <span style="width:40px;height:40px;border-radius:999px;background:#C16017;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">AL</span>
+            <span style="width:48px;height:48px;border-radius:999px;background:#F4DFCC;color:#8F4410;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">RS</span>
+            <span style="width:48px;height:48px;border-radius:999px;background:#E7E2DE;display:flex;align-items:center;justify-content:center"><i data-lucide="user" style="width:22px;height:22px;color:#8A8A8A;stroke-width:1.75"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+      <div style="padding:18px 24px;border-bottom:1px solid #E7E2DE;font-size:15px;font-weight:700">Retroalimentación y progreso</div>
+      <div style="padding:26px;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;gap:13px;padding:16px 18px;background:#EAF3EE;border-radius:8px;align-items:flex-start">
+          <i data-lucide="check-circle-2" style="width:20px;height:20px;color:#2E7D5B;stroke-width:2;flex:none;margin-top:1px"></i>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14.5px;font-weight:600;color:#1E5C42">Solicitud enviada</span><span style="font-size:13.5px;line-height:1.55;color:#3A6B55">Un asesor te contactará por WhatsApp en menos de 24 horas hábiles.</span></div>
+        </div>
+        <div style="display:flex;gap:13px;padding:16px 18px;background:#FAF3DC;border-radius:8px;align-items:flex-start">
+          <i data-lucide="alert-triangle" style="width:20px;height:20px;color:#8A6D0B;stroke-width:2;flex:none;margin-top:1px"></i>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14.5px;font-weight:600;color:#6E5708">Faltan dos documentos</span><span style="font-size:13.5px;line-height:1.55;color:#7A6110">Sube tu comprobante de domicilio y el último estado de cuenta para continuar.</span></div>
+        </div>
+        <div style="display:flex;gap:13px;padding:16px 18px;background:#FAECEB;border-radius:8px;align-items:flex-start">
+          <i data-lucide="alert-circle" style="width:20px;height:20px;color:#B3261E;stroke-width:2;flex:none;margin-top:1px"></i>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14.5px;font-weight:600;color:#8E1E17">No pudimos validar tu identidad</span><span style="font-size:13.5px;line-height:1.55;color:#9A241C">Revisa que tu identificación esté vigente y vuelve a intentarlo.</span></div>
+        </div>
+        <div style="display:flex;gap:13px;padding:16px 18px;background:#f2eeeb;border-left:none;border:1px solid #E7E2DE;border-radius:8px;align-items:flex-start">
+          <i data-lucide="info" style="width:20px;height:20px;color:#2C5F86;stroke-width:2;flex:none;margin-top:1px"></i>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14.5px;font-weight:600">Este cálculo es informativo</span><span style="font-size:13.5px;line-height:1.55;color:#5a5a5a">No representa una oferta vinculante ni una aprobación de crédito.</span></div>
+        </div>
+
+        <div style="padding-top:20px;border-top:1px solid #E7E2DE;display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Stepper de solicitud</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0;align-items:flex-start">
+            <div style="flex:1 1 120px;min-width:120px;display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:center;gap:0"><span style="width:32px;height:32px;border-radius:999px;background:#C16017;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none"><i data-lucide="check" style="width:16px;height:16px;stroke-width:3"></i></span><span style="flex:1;height:2px;background:#C16017"></span></div>
+              <span style="font-size:13px;font-weight:600">Perfil</span>
+            </div>
+            <div style="flex:1 1 120px;min-width:120px;display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:center;gap:0"><span style="width:32px;height:32px;border-radius:999px;background:#C16017;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">2</span><span style="flex:1;height:2px;background:#E7E2DE"></span></div>
+              <span style="font-size:13px;font-weight:600">Documentos</span>
+            </div>
+            <div style="flex:1 1 120px;min-width:120px;display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:center;gap:0"><span style="width:32px;height:32px;border-radius:999px;background:#FFFFFF;border:1px solid #D8D3CE;color:#8A8A8A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">3</span><span style="flex:1;height:2px;background:#E7E2DE"></span></div>
+              <span style="font-size:13px;font-weight:600;color:#8A8A8A">Validación</span>
+            </div>
+            <div style="flex:0 1 120px;min-width:120px;display:flex;flex-direction:column;gap:9px">
+              <div style="display:flex;align-items:center"><span style="width:32px;height:32px;border-radius:999px;background:#FFFFFF;border:1px solid #D8D3CE;color:#8A8A8A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">4</span></div>
+              <span style="font-size:13px;font-weight:600;color:#8A8A8A">Oferta</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;max-width:420px">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600"><span>Avance de tu expediente</span><span style="color:#A34E10">45%</span></div>
+            <div style="height:8px;border-radius:999px;background:#E7E2DE;overflow:hidden"><div style="height:100%;width:45%;background:#C16017;border-radius:999px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;overflow:hidden">
+      <div style="padding:18px 24px;border-bottom:1px solid #E7E2DE;font-size:15px;font-weight:700">Navegación</div>
+      <div style="padding:26px;display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Topbar público</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px 20px;background:#f2eeeb;border:1px solid #E7E2DE;border-radius:8px">
+            <div style="font-size:20px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#182631">
+              <span>CASA</span>
+              <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+            </div>
+            <div style="display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:500">
+              <span style="color:#182631;border-bottom:2px solid #C16017;padding-bottom:3px">Inicio</span>
+              <span style="color:#5a5a5a;cursor:pointer" style-hover="color:#182631">Cómo funciona</span>
+              <span style="color:#5a5a5a;cursor:pointer" style-hover="color:#182631">Financiamiento</span>
+              <span style="color:#5a5a5a;cursor:pointer;display:inline-flex;align-items:center;gap:4px" style-hover="color:#182631">Recursos<i data-lucide="chevron-down" style="width:14px;height:14px;stroke-width:2"></i></span>
+              <span style="color:#5a5a5a;cursor:pointer" style-hover="color:#182631">Contacto</span>
+            </div>
+            <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:8px;padding:0 18px;height:40px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer">Comienza hoy<i data-lucide="arrow-right" style="width:16px;height:16px;stroke-width:2"></i></button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid #E7E2DE">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Sidebar de back-office</span>
+          <div style="display:flex;gap:0;border:1px solid #E7E2DE;border-radius:8px;overflow:hidden;min-height:230px">
+            <div style="width:216px;flex:none;background:#182631;padding:18px 14px;display:flex;flex-direction:column;gap:5px">
+              <div style="font-size:15px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#FFFFFF;padding:4px 8px 20px">
+                <span>CASA</span>
+                <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+              </div>
+              <span style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:6px;background:rgba(255,255,255,0.09);color:#FFFFFF;font-size:13.5px;font-weight:600;cursor:pointer"><i data-lucide="layout-dashboard" style="width:17px;height:17px;stroke-width:1.75"></i>Panel</span>
+              <span style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:6px;color:#B5B2AF;font-size:13.5px;font-weight:500;cursor:pointer" style-hover="color:#FFFFFF"><i data-lucide="users" style="width:17px;height:17px;stroke-width:1.75"></i>Solicitudes</span>
+              <span style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:6px;color:#B5B2AF;font-size:13.5px;font-weight:500;cursor:pointer" style-hover="color:#FFFFFF"><i data-lucide="building-2" style="width:17px;height:17px;stroke-width:1.75"></i>Inmuebles</span>
+              <span style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:6px;color:#B5B2AF;font-size:13.5px;font-weight:500;cursor:pointer" style-hover="color:#FFFFFF"><i data-lucide="wallet" style="width:17px;height:17px;stroke-width:1.75"></i>Pagos</span>
+              <span style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:6px;color:#B5B2AF;font-size:13.5px;font-weight:500;cursor:pointer" style-hover="color:#FFFFFF"><i data-lucide="message-circle" style="width:17px;height:17px;stroke-width:1.75"></i>Conversaciones</span>
+              <span style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:6px;color:#B5B2AF;font-size:13.5px;font-weight:500;cursor:pointer;margin-top:auto" style-hover="color:#FFFFFF"><i data-lucide="settings" style="width:17px;height:17px;stroke-width:1.75"></i>Configuración</span>
+            </div>
+            <div style="flex:1;min-width:0;background:#f2eeeb;padding:18px 20px;display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#8A8A8A;align-items:center"><span>Solicitudes</span><i data-lucide="chevron-right" style="width:13px;height:13px;stroke-width:2"></i><span style="color:#182631;font-weight:600">MX-04821</span></div>
+              <div style="display:flex;gap:4px;border-bottom:1px solid #D8D3CE">
+                <span style="padding:9px 14px;font-size:13.5px;font-weight:600;color:#182631;border-bottom:2px solid #C16017;margin-bottom:-1px;cursor:pointer">Resumen</span>
+                <span style="padding:9px 14px;font-size:13.5px;font-weight:500;color:#5a5a5a;cursor:pointer" style-hover="color:#182631">Documentos</span>
+                <span style="padding:9px 14px;font-size:13.5px;font-weight:500;color:#5a5a5a;cursor:pointer" style-hover="color:#182631">Historial</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:8px;flex:1 1 180px;min-width:0;height:38px;padding:0 12px;background:#FFFFFF;border:1px solid #D8D3CE;border-radius:6px"><i data-lucide="search" style="width:15px;height:15px;color:#8A8A8A;stroke-width:1.75;flex:none"></i><input placeholder="Buscar solicitante" style="font-family:'Montserrat',sans-serif;border:none;outline:none;font-size:13.5px;flex:1;min-width:0;background:transparent"></div>
+                <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#FFFFFF;border:1px solid #D8D3CE;border-radius:6px;font-size:13.5px;font-weight:600;color:#182631;cursor:pointer"><i data-lucide="sliders-horizontal" style="width:15px;height:15px;stroke-width:1.75"></i>Filtros</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid #E7E2DE">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Tabla de datos</span>
+          <div style="border:1px solid #E7E2DE;border-radius:8px;overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px">
+              <thead>
+                <tr style="background:#f2eeeb">
+                  <th style="text-align:left;padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#5a5a5a;border-bottom:1px solid #E7E2DE">Solicitante</th>
+                  <th style="text-align:left;padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#5a5a5a;border-bottom:1px solid #E7E2DE">Ciudad</th>
+                  <th style="text-align:right;padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#5a5a5a;border-bottom:1px solid #E7E2DE">Monto</th>
+                  <th style="text-align:left;padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#5a5a5a;border-bottom:1px solid #E7E2DE">Estado</th>
+                  <th style="text-align:right;padding:12px 16px;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#5a5a5a;border-bottom:1px solid #E7E2DE">Actualizado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:#FFFFFF" style-hover="background:#FBF1E9">
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE;font-weight:600">Mariana Ruiz</td>
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE;color:#5a5a5a">Querétaro</td>
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE;text-align:right;font-variant-numeric:tabular-nums;font-weight:600">$2,450,000</td>
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#EAF3EE;color:#2E7D5B;font-size:11.5px;font-weight:700">Aprobado</span></td>
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE;text-align:right;color:#8A8A8A">hace 2 h</td>
+                </tr>
+                <tr style="background:#FFFFFF" style-hover="background:#FBF1E9">
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE;font-weight:600">Luis Herrera</td>
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE;color:#5a5a5a">CDMX</td>
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE;text-align:right;font-variant-numeric:tabular-nums;font-weight:600">$1,980,000</td>
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#FAF3DC;color:#8A6D0B;font-size:11.5px;font-weight:700">Documentos pendientes</span></td>
+                  <td style="padding:13px 16px;border-bottom:1px solid #E7E2DE;text-align:right;color:#8A8A8A">ayer</td>
+                </tr>
+                <tr style="background:#FFFFFF" style-hover="background:#FBF1E9">
+                  <td style="padding:13px 16px;font-weight:600">Ana Sandoval</td>
+                  <td style="padding:13px 16px;color:#5a5a5a">Monterrey</td>
+                  <td style="padding:13px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600">$3,120,000</td>
+                  <td style="padding:13px 16px"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#EAF1F6;color:#2C5F86;font-size:11.5px;font-weight:700">En revisión</span></td>
+                  <td style="padding:13px 16px;text-align:right;color:#8A8A8A">hace 3 d</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <span style="font-size:12.5px;color:#8A8A8A">3 de 128 solicitudes</span>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span style="width:34px;height:34px;border:1px solid #D8D3CE;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#FFFFFF"><i data-lucide="chevron-left" style="width:16px;height:16px;color:#5a5a5a;stroke-width:2"></i></span>
+              <span style="width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#182631;color:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer">1</span>
+              <span style="width:34px;height:34px;border:1px solid #D8D3CE;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer">2</span>
+              <span style="width:34px;height:34px;border:1px solid #D8D3CE;border-radius:6px;display:flex;align-items:center;justify-content:center;background:#FFFFFF;font-size:13px;font-weight:600;cursor:pointer">3</span>
+              <span style="width:34px;height:34px;border:1px solid #D8D3CE;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#FFFFFF"><i data-lucide="chevron-right" style="width:16px;height:16px;color:#5a5a5a;stroke-width:2"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid #E7E2DE">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Superposiciones</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;align-items:start">
+            <div style="padding:24px;background:#FFFFFF;border-radius:10px;box-shadow:0 12px 32px rgba(24,38,49,0.12);display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+                <span style="font-size:18px;font-weight:600;letter-spacing:-0.01em">¿Confirmas el envío?</span>
+                <i data-lucide="x" style="width:18px;height:18px;color:#8A8A8A;stroke-width:2;cursor:pointer;flex:none"></i>
+              </div>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#5a5a5a">Revisaremos tu expediente y te responderemos en menos de 24 horas hábiles.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button style="font-family:'Montserrat',sans-serif;height:40px;padding:0 18px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer">Sí, enviar</button>
+                <button style="font-family:'Montserrat',sans-serif;height:40px;padding:0 18px;background:transparent;color:#182631;border:1px solid #D8D3CE;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer">Revisar de nuevo</button>
+              </div>
+              <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#B5B2AF">Dialog</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:18px">
+              <div style="width:100%;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:8px;box-shadow:0 4px 16px rgba(24,38,49,0.08);padding:6px">
+                <span style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;font-size:13.5px;font-weight:500;cursor:pointer;background:#f2eeeb"><i data-lucide="eye" style="width:16px;height:16px;stroke-width:1.75"></i>Ver expediente</span>
+                <span style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;font-size:13.5px;font-weight:500;cursor:pointer"><i data-lucide="message-circle" style="width:16px;height:16px;stroke-width:1.75"></i>Enviar WhatsApp</span>
+                <span style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;font-size:13.5px;font-weight:500;cursor:pointer;color:#B3261E"><i data-lucide="trash-2" style="width:16px;height:16px;stroke-width:1.75"></i>Archivar</span>
+                <span style="display:block;padding:4px 12px 2px;font-family:ui-monospace,monospace;font-size:10.5px;color:#B5B2AF">Menu</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+                <span style="padding:8px 12px;background:#182631;color:#FFFFFF;font-size:12.5px;font-weight:500;border-radius:6px;max-width:230px;line-height:1.45">Tu pago mensual incluye renta y abono a tu enganche.</span>
+                <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#B5B2AF">Tooltip</span>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;padding:14px 16px;background:#182631;border-radius:8px;box-shadow:0 12px 32px rgba(24,38,49,0.18)">
+                <i data-lucide="check-circle-2" style="width:19px;height:19px;color:#FFFFFF;stroke-width:2;flex:none"></i>
+                <span style="font-size:13.5px;font-weight:500;color:#FFFFFF;flex:1">Documento cargado correctamente</span>
+                <i data-lucide="x" style="width:16px;height:16px;color:#B5B2AF;stroke-width:2;cursor:pointer;flex:none"></i>
+              </div>
+              <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#B5B2AF;margin-top:-10px">Toast</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="patrones" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">09</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Patrones</h2>
+    </div>
+    <p style="margin:0;max-width:700px;font-size:15px;line-height:1.7;color:#5a5a5a">Composiciones de referencia para las superficies de CASA 01: landing, flujo de solicitud y portal del usuario. Los espacios de imagen quedan marcados como placeholder: se sustituyen por fotografía real de vivienda mexicana, luz natural, tono cálido.</p>
+
+    <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+      <div style="padding:16px 24px;border-bottom:1px solid #E7E2DE;font-size:14px;font-weight:700">Hero de landing</div>
+      <div style="background:#f2eeeb;padding:clamp(28px,5vw,52px);position:relative;overflow:hidden">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px;align-items:center">
+          <div style="display:flex;flex-direction:column;gap:22px;position:relative;padding-top:34px">
+            <div style="position:absolute;left:0;top:0;width:46px;height:42px"><div style="position:absolute;inset:0;border-top:3px solid #C16017;border-right:3px solid #C16017"></div><div style="position:absolute;left:0;top:0;width:3px;height:11px;background:#C16017"></div></div>
+            <h3 style="margin:0;font-size:clamp(30px,4.6vw,50px);font-weight:700;letter-spacing:-0.03em;line-height:1.08">Tu primera casa,<br>con <span style="color:#C16017">claridad</span> y<br><span style="color:#C16017">acompañamiento</span> real.</h3>
+            <p style="margin:0;font-family:'Faustina',serif;font-size:18px;line-height:1.6;color:#5a5a5a;max-width:420px">Te guiamos paso a paso para que tomes decisiones informadas y accedas al financiamiento que sí se adapta a ti.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 22px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">Quiero comprar mi casa<i data-lucide="arrow-right" style="width:17px;height:17px;stroke-width:2"></i></button>
+              <button style="font-family:'Montserrat',sans-serif;display:inline-flex;align-items:center;height:48px;padding:0 22px;background:transparent;color:#182631;border:1px solid #182631;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer">Conoce cómo funciona</button>
+            </div>
+            <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#5a5a5a">
+              <span style="display:inline-flex;align-items:center;gap:7px"><i data-lucide="check-circle-2" style="width:16px;height:16px;color:#C16017;stroke-width:2"></i>Asesoría experta</span>
+              <span style="display:inline-flex;align-items:center;gap:7px"><i data-lucide="check-circle-2" style="width:16px;height:16px;color:#C16017;stroke-width:2"></i>Sin costo inicial</span>
+              <span style="display:inline-flex;align-items:center;gap:7px"><i data-lucide="check-circle-2" style="width:16px;height:16px;color:#C16017;stroke-width:2"></i>100% en línea</span>
+            </div>
+          </div>
+          <div style="min-height:280px;border-radius:14px;background:#E7E2DE;display:flex;align-items:center;justify-content:center;color:#8A8A8A;font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-align:center;padding:20px">FOTOGRAFÍA DE VIVIENDA<br>4:3 · luz natural</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+      <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+        <div style="padding:16px 24px;border-bottom:1px solid #E7E2DE;font-size:14px;font-weight:700">Simulador</div>
+        <div style="padding:24px;background:#182631">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span style="font-size:17px;font-weight:600;color:#FFFFFF">Simula tu financiamiento</span>
+              <span style="font-size:13.5px;color:#B5B2AF">Descubre cuánto puedes comprar hoy.</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:12px;color:#B5B2AF">Ingreso mensual neto</span>
+              <span style="font-size:22px;font-weight:700;color:#FFFFFF;font-variant-numeric:tabular-nums">$35,000</span>
+              <div style="position:relative;height:5px;border-radius:999px;background:rgba(255,255,255,0.18)"><div style="position:absolute;left:0;top:0;height:5px;width:52%;border-radius:999px;background:#C16017"></div><div style="position:absolute;left:52%;top:-6px;width:17px;height:17px;border-radius:999px;background:#C16017;border:3px solid #182631;margin-left:-8px"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#8A8A8A"><span>$10,000</span><span>$100,000+</span></div>
+            </div>
+            <div style="padding:18px;background:#f2eeeb;border-radius:8px;display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:12px;color:#5a5a5a">Puedes comprar hasta</span>
+                <span style="font-size:26px;font-weight:700;color:#C16017;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">$1,320,000</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:12px;color:#5a5a5a">Pago mensual estimado</span>
+                <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">$10,512</span>
+              </div>
+              <button style="font-family:'Montserrat',sans-serif;height:42px;background:#C16017;color:#FFFFFF;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer">Quiero una asesoría</button>
+              <a href="#patrones" style="font-size:12.5px;font-weight:600;color:#A34E10;text-align:center">Ver desglose completo</a>
+            </div>
+            <span style="font-size:11px;color:#8A8A8A;line-height:1.5">Este cálculo es informativo y no representa una oferta vinculante.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+        <div style="padding:16px 24px;border-bottom:1px solid #E7E2DE;font-size:14px;font-weight:700">Portal del usuario</div>
+        <div style="padding:24px;background:#f2eeeb;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:12px;color:#5a5a5a">Hola, Mariana</span>
+              <span style="font-size:19px;font-weight:600;letter-spacing:-0.01em">Tu expediente</span>
+            </div>
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#FAF3DC;color:#8A6D0B;font-size:12px;font-weight:700">Documentos pendientes</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;padding:16px 18px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:8px">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600"><span>Avance</span><span style="color:#A34E10">45%</span></div>
+            <div style="height:8px;border-radius:999px;background:#E7E2DE;overflow:hidden"><div style="height:100%;width:45%;background:#C16017;border-radius:999px"></div></div>
+            <span style="font-size:12px;color:#8A8A8A">Siguiente paso: sube tu comprobante de domicilio.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="padding:16px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:8px;display:flex;flex-direction:column;gap:5px">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Pago mensual</span>
+              <span style="font-size:20px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">$10,512</span>
+              <span style="font-size:12px;color:#5a5a5a">Vence el 5 de octubre</span>
+            </div>
+            <div style="padding:16px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:8px;display:flex;flex-direction:column;gap:5px">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8A8A8A">Enganche acumulado</span>
+              <span style="font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#C16017;font-variant-numeric:tabular-nums">$184,300</span>
+              <span style="font-size:12px;color:#5a5a5a">7.5% del valor</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:8px;overflow:hidden">
+            <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #E7E2DE"><i data-lucide="file-text" style="width:17px;height:17px;color:#5a5a5a;stroke-width:1.75;flex:none"></i><span style="font-size:13.5px;flex:1">Identificación oficial</span><i data-lucide="check-circle-2" style="width:17px;height:17px;color:#2E7D5B;stroke-width:2;flex:none"></i></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #E7E2DE"><i data-lucide="file-text" style="width:17px;height:17px;color:#5a5a5a;stroke-width:1.75;flex:none"></i><span style="font-size:13.5px;flex:1">Comprobante de ingresos</span><i data-lucide="check-circle-2" style="width:17px;height:17px;color:#2E7D5B;stroke-width:2;flex:none"></i></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:13px 16px"><i data-lucide="file-text" style="width:17px;height:17px;color:#5a5a5a;stroke-width:1.75;flex:none"></i><span style="font-size:13.5px;flex:1">Comprobante de domicilio</span><span style="font-size:12px;font-weight:700;color:#A34E10;cursor:pointer">Subir</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #E7E2DE;border-radius:10px;overflow:hidden;background:#FFFFFF">
+      <div style="padding:16px 24px;border-bottom:1px solid #E7E2DE;font-size:14px;font-weight:700">Pie de página</div>
+      <div style="background:#182631;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden">
+        <div style="position:absolute;right:-10px;bottom:-10px;width:90px;height:82px;transform:scaleY(-1)"><div style="position:absolute;inset:0;border-top:3px solid #C16017;border-right:3px solid #C16017"></div><div style="position:absolute;left:0;top:0;width:3px;height:20px;background:#C16017"></div></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:32px;position:relative">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:24px;font-weight:500;letter-spacing:0.16em;line-height:1;display:flex;align-items:flex-end;color:#FFFFFF">
+              <span>CASA</span>
+              <span style="position:relative;display:inline-block;margin-left:0.44em;color:#C16017;padding-right:0.62em">01<span style="position:absolute;left:-0.02em;bottom:0;width:1.606em;height:1.523em;border-top:0.0824em solid #C16017;border-right:0.0824em solid #C16017"><span style="position:absolute;left:0;top:0;width:0.0824em;height:0.412em;background:#C16017"></span></span></span>
+            </div>
+            <p style="margin:0;font-size:13px;line-height:1.6;color:#B5B2AF;max-width:210px">Financiamiento y guía experta para tu primera casa en México.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#F4DFCC">Navegación</span>
+            <span style="font-size:13px;color:#B5B2AF;cursor:pointer" style-hover="color:#FFFFFF">Inicio</span>
+            <span style="font-size:13px;color:#B5B2AF;cursor:pointer" style-hover="color:#FFFFFF">Cómo funciona</span>
+            <span style="font-size:13px;color:#B5B2AF;cursor:pointer" style-hover="color:#FFFFFF">Financiamiento</span>
+            <span style="font-size:13px;color:#B5B2AF;cursor:pointer" style-hover="color:#FFFFFF">Contacto</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#F4DFCC">Recursos</span>
+            <span style="font-size:13px;color:#B5B2AF;cursor:pointer" style-hover="color:#FFFFFF">Guías y artículos</span>
+            <span style="font-size:13px;color:#B5B2AF;cursor:pointer" style-hover="color:#FFFFFF">Glosario hipotecario</span>
+            <span style="font-size:13px;color:#B5B2AF;cursor:pointer" style-hover="color:#FFFFFF">Calculadoras</span>
+            <span style="font-size:13px;color:#B5B2AF;cursor:pointer" style-hover="color:#FFFFFF">Preguntas frecuentes</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#F4DFCC">Contáctanos</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#B5B2AF"><i data-lucide="phone" style="width:14px;height:14px;stroke-width:1.75"></i>55 1234 5678</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#B5B2AF"><i data-lucide="mail" style="width:14px;height:14px;stroke-width:1.75"></i>hola@casa01.mx</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#B5B2AF"><i data-lucide="map-pin" style="width:14px;height:14px;stroke-width:1.75"></i>Ciudad de México</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voz" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">10</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Tono de voz</h2>
+    </div>
+    <p style="margin:0;max-width:700px;font-size:20px;font-weight:600;letter-spacing:-0.01em;line-height:1.4">Precisión financiera con sensibilidad humana. Siempre en segunda persona del singular: <span style="color:#C16017">tú</span>.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#2E7D5B">Así habla CASA 01</span>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;line-height:1.55">
+          <div><strong style="font-weight:700">Directa.</strong> <span style="color:#5a5a5a">Comunica primero lo esencial.</span></div>
+          <div><strong style="font-weight:700">Clara.</strong> <span style="color:#5a5a5a">Traduce conceptos financieros sin distorsionarlos.</span></div>
+          <div><strong style="font-weight:700">Serena.</strong> <span style="color:#5a5a5a">Evita presión o urgencia artificial.</span></div>
+          <div><strong style="font-weight:700">Cercana.</strong> <span style="color:#5a5a5a">Reconoce dudas y momentos de vida.</span></div>
+          <div><strong style="font-weight:700">Aspiracional.</strong> <span style="color:#5a5a5a">Muestra posibilidades reales con buen gusto.</span></div>
+        </div>
+      </div>
+      <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#B3261E">Nunca</span>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;line-height:1.55;color:#5a5a5a">
+          <div>Paternalista o condescendiente.</div>
+          <div>Excesivamente técnica o burocrática.</div>
+          <div>Eufórica, infantil o llena de exclamaciones.</div>
+          <div>Agresiva en ventas o basada en miedo.</div>
+          <div>Ambigua respecto a costos, condiciones o requisitos.</div>
+        </div>
+      </div>
+      <div style="padding:26px;background:#182631;border-radius:10px;display:flex;flex-direction:column;gap:16px;color:#FFFFFF">
+        <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#F4DFCC">En interfaz</span>
+        <div style="display:flex;flex-direction:column;gap:14px;font-size:13.5px;line-height:1.6">
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="color:#8A8A8A;font-size:11px;font-weight:700;letter-spacing:0.1em">BOTÓN</span><span style="color:#FFFFFF">"Quiero comprar mi casa" — verbo en primera persona del usuario, sin "¡"</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="color:#8A8A8A;font-size:11px;font-weight:700;letter-spacing:0.1em">ERROR</span><span style="color:#FFFFFF">"Escribe un correo válido, por ejemplo nombre@dominio.com" — di qué hacer, no qué falló</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="color:#8A8A8A;font-size:11px;font-weight:700;letter-spacing:0.1em">CIFRAS</span><span style="color:#FFFFFF">Siempre con moneda y contexto: "$10,512 al mes, estimado"</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="color:#8A8A8A;font-size:11px;font-weight:700;letter-spacing:0.1em">VACÍOS</span><span style="color:#FFFFFF">"Aún no tienes documentos cargados. Empieza por tu identificación."</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tokens" style="padding:clamp(40px,6vw,72px) 0;border-top:1px solid #D8D3CE;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.12em;color:#C16017">11</span>
+      <h2 style="margin:0;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-0.02em">Tokens para código</h2>
+    </div>
+
+    <div style="padding:26px;background:#FFFFFF;border:1px solid #E7E2DE;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Instrucciones para el agente</span>
+      <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:#5a5a5a">
+        <li>Copia el bloque CSS a <span style="font-family:ui-monospace,monospace;font-size:13px">app/globals.css</span> y el bloque Tailwind a <span style="font-family:ui-monospace,monospace;font-size:13px">tailwind.config.js</span>.</li>
+        <li>Nunca escribas hex literales en componentes. Todo color pasa por <span style="font-family:ui-monospace,monospace;font-size:13px">var(--c01-*)</span> o por la clase Tailwind equivalente.</li>
+        <li>Tipografía: <span style="font-family:ui-monospace,monospace;font-size:13px">--c01-font-display</span> para interfaz y titulares; <span style="font-family:ui-monospace,monospace;font-size:13px">--c01-font-text</span> sólo para párrafos editoriales, citas y testimonios.</li>
+        <li>Iconos: <span style="font-family:ui-monospace,monospace;font-size:13px">lucide-react</span>, <span style="font-family:ui-monospace,monospace;font-size:13px">strokeWidth=1.75</span>. No mezclar otras librerías.</li>
+        <li>El logotipo y el marco se implementan como componentes (<span style="font-family:ui-monospace,monospace;font-size:13px">Logo</span>, <span style="font-family:ui-monospace,monospace;font-size:13px">BrandFrame</span>) con las proporciones de la sección 02: alto del marco 1.523em, ancho 1.606em, trazo 0.0824em, tick izquierdo 0.412em, sobre un tamaño de fuente base.</li>
+        <li>Copy en español de México, segunda persona del singular, sin signos de exclamación de apertura decorativos.</li>
+      </ul>
+    </div>
+
+    <div style="background:#182631;border-radius:10px;overflow:hidden">
+      <div style="padding:14px 22px;border-bottom:1px solid #3A4C59;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:700;color:#FFFFFF;font-family:ui-monospace,monospace">globals.css</span>
+        <span style="font-size:11.5px;color:#8A8A8A">Variables CSS · fuente única de verdad</span>
+      </div>
+      <pre style="margin:0;padding:22px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.75;color:#E7E2DE">@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&amp;family=Faustina:wght@300;400;500;600;700&amp;display=swap');
+
+:root &#123;
+  /* --- Marca --- */
+  --c01-azul:            #182631;   /* Pantone 433 C */
+  --c01-naranja:         #C16017;   /* Pantone 159 C */
+  --c01-arena:           #F2EEEB;   /* Pantone 663 C */
+  --c01-gris:            #5A5A5A;   /* Pantone 425 C */
+  --c01-negro:           #090909;   /* Pantone Black 6 C */
+
+  /* --- Naranja (escala) --- */
+  --c01-orange-50:       #FBF1E9;
+  --c01-orange-100:      #F4DFCC;
+  --c01-orange-500:      #C16017;
+  --c01-orange-600:      #A34E10;
+  --c01-orange-700:      #8F4410;
+
+  /* --- Neutros --- */
+  --c01-neutral-0:       #FFFFFF;
+  --c01-neutral-50:      #F2EEEB;
+  --c01-neutral-100:     #E7E2DE;
+  --c01-neutral-200:     #D8D3CE;
+  --c01-neutral-300:     #B5B2AF;
+  --c01-neutral-400:     #8A8A8A;
+  --c01-neutral-500:     #5A5A5A;
+  --c01-neutral-600:     #3A4C59;
+  --c01-neutral-700:     #22323F;
+  --c01-neutral-800:     #182631;
+  --c01-neutral-900:     #090909;
+
+  /* --- Semánticos --- */
+  --c01-success:         #2E7D5B;
+  --c01-success-bg:      #EAF3EE;
+  --c01-warning:         #C9A227;
+  --c01-warning-bg:      #FAF3DC;
+  --c01-error:           #B3261E;
+  --c01-error-bg:        #FAECEB;
+  --c01-info:            #2C5F86;
+  --c01-info-bg:         #EAF1F6;
+
+  /* --- Alias de uso --- */
+  --c01-bg:              #F2EEEB;
+  --c01-bg-card:         #FFFFFF;
+  --c01-bg-inverse:      #182631;
+  --c01-text:            #182631;
+  --c01-text-secondary:  #5A5A5A;
+  --c01-text-muted:      #8A8A8A;
+  --c01-text-on-dark:    #FFFFFF;
+  --c01-text-accent:     #A34E10;  /* naranja legible sobre claro */
+  --c01-border:          #E7E2DE;
+  --c01-border-strong:   #D8D3CE;
+  --c01-focus:           #C16017;
+
+  /* --- Tipografía --- */
+  --c01-font-display: 'Montserrat', system-ui, sans-serif;  /* sustituto de Gotham */
+  --c01-font-text:    'Faustina', Georgia, serif;
+
+  --c01-text-display-xl: 700 68px/1.05 var(--c01-font-display);
+  --c01-text-display:    700 48px/1.10 var(--c01-font-display);
+  --c01-text-h1:         600 34px/1.20 var(--c01-font-display);
+  --c01-text-h2:         600 26px/1.25 var(--c01-font-display);
+  --c01-text-h3:         600 20px/1.30 var(--c01-font-display);
+  --c01-text-h4:         600 17px/1.35 var(--c01-font-display);
+  --c01-text-lead:       400 20px/1.60 var(--c01-font-text);
+  --c01-text-body:       400 16px/1.60 var(--c01-font-display);
+  --c01-text-body-sm:    400 14px/1.55 var(--c01-font-display);
+  --c01-text-caption:    400 12px/1.50 var(--c01-font-display);
+
+  --c01-tracking-display: -0.03em;
+  --c01-tracking-heading: -0.02em;
+  --c01-tracking-overline: 0.18em;
+  --c01-tracking-logo:    0.16em;
+
+  /* --- Espaciado (base 4) --- */
+  --c01-space-1: 4px;   --c01-space-2: 8px;   --c01-space-3: 12px;
+  --c01-space-4: 16px;  --c01-space-5: 20px;  --c01-space-6: 24px;
+  --c01-space-8: 32px;  --c01-space-10: 40px; --c01-space-12: 48px;
+  --c01-space-16: 64px; --c01-space-20: 80px; --c01-space-24: 96px;
+
+  /* --- Radios --- */
+  --c01-radius-xs: 4px;
+  --c01-radius-sm: 6px;    /* botones, campos */
+  --c01-radius-md: 10px;   /* tarjetas */
+  --c01-radius-lg: 14px;
+  --c01-radius-xl: 20px;
+  --c01-radius-pill: 999px;
+
+  /* --- Sombras --- */
+  --c01-shadow-sm: 0 1px 2px rgba(24, 38, 49, 0.07);
+  --c01-shadow-md: 0 4px 16px rgba(24, 38, 49, 0.08);
+  --c01-shadow-lg: 0 12px 32px rgba(24, 38, 49, 0.12);
+
+  /* --- Contenedores --- */
+  --c01-container-page:    1280px;
+  --c01-container-content: 1120px;
+  --c01-container-narrow:  880px;
+  --c01-container-prose:   680px;
+  --c01-container-form:    520px;
+
+  /* --- Movimiento --- */
+  --c01-duration-fast: 120ms;
+  --c01-duration-base: 200ms;
+  --c01-duration-slow: 320ms;
+  --c01-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Alturas de control --- */
+  --c01-control-sm: 34px;
+  --c01-control-md: 40px;
+  --c01-control-lg: 46px;
+  --c01-control-xl: 54px;
+&#125;
+
+body &#123;
+  background: var(--c01-bg);
+  color: var(--c01-text);
+  font: var(--c01-text-body);
+  text-wrap: pretty;
+&#125;
+
+*:focus-visible &#123;
+  outline: 2px solid var(--c01-focus);
+  outline-offset: 2px;
+&#125;</pre>
+    </div>
+
+    <div style="background:#182631;border-radius:10px;overflow:hidden">
+      <div style="padding:14px 22px;border-bottom:1px solid #3A4C59;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:700;color:#FFFFFF;font-family:ui-monospace,monospace">tailwind.config.js</span>
+        <span style="font-size:11.5px;color:#8A8A8A">extiende el tema, no lo reemplaza</span>
+      </div>
+      <pre style="margin:0;padding:22px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.75;color:#E7E2DE">module.exports = &#123;
+  theme: &#123;
+    extend: &#123;
+      colors: &#123;
+        casa: &#123;
+          azul: '#182631',
+          naranja: '#C16017',
+          arena: '#F2EEEB',
+          gris: '#5A5A5A',
+          negro: '#090909'
+        &#125;,
+        orange: &#123;
+          50: '#FBF1E9', 100: '#F4DFCC',
+          500: '#C16017', 600: '#A34E10', 700: '#8F4410'
+        &#125;,
+        ink: &#123;
+          0: '#FFFFFF', 50: '#F2EEEB', 100: '#E7E2DE', 200: '#D8D3CE',
+          300: '#B5B2AF', 400: '#8A8A8A', 500: '#5A5A5A',
+          600: '#3A4C59', 700: '#22323F', 800: '#182631', 900: '#090909'
+        &#125;,
+        success: '#2E7D5B', warning: '#C9A227',
+        error: '#B3261E', info: '#2C5F86'
+      &#125;,
+      fontFamily: &#123;
+        display: ['Montserrat', 'system-ui', 'sans-serif'],
+        text: ['Faustina', 'Georgia', 'serif']
+      &#125;,
+      borderRadius: &#123;
+        sm: '6px', md: '10px', lg: '14px', xl: '20px'
+      &#125;,
+      boxShadow: &#123;
+        sm: '0 1px 2px rgba(24,38,49,0.07)',
+        md: '0 4px 16px rgba(24,38,49,0.08)',
+        lg: '0 12px 32px rgba(24,38,49,0.12)'
+      &#125;,
+      maxWidth: &#123;
+        page: '1280px', content: '1120px',
+        narrow: '880px', prose: '680px', form: '520px'
+      &#125;,
+      transitionTimingFunction: &#123;
+        casa: 'cubic-bezier(0.2, 0, 0, 1)'
+      &#125;
+    &#125;
+  &#125;
+&#125;</pre>
+    </div>
+
+    <div style="background:#182631;border-radius:10px;overflow:hidden">
+      <div style="padding:14px 22px;border-bottom:1px solid #3A4C59;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:700;color:#FFFFFF;font-family:ui-monospace,monospace">Logo.tsx · BrandFrame.tsx</span>
+        <span style="font-size:11.5px;color:#8A8A8A">proporciones exactas del manual</span>
+      </div>
+      <pre style="margin:0;padding:22px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.75;color:#E7E2DE">// PROPORCIONES DEL MANUAL, medidas sobre el logotipo original:
+//   alto del marco   = 1.523em   (em = font-size del lockup)
+//   ancho del marco  = 1.606em
+//   grosor de trazo  = 0.0824em
+//   tick izquierdo   = 0.412em de alto
+//   el marco se alinea a la linea base y al borde izquierdo del "0"
+//   tracking de "CASA 01" = 0.16em ; separacion CASA-01 = 0.44em
+
+export function Logo(props) &#123;
+  const size = props.size || 24;
+  const tone = props.tone || 'dark';
+  const ink = tone === 'light' ? '#FFFFFF' : '#182631';
+  const accent = tone === 'mono' ? ink : '#C16017';
+
+  const root = &#123;
+    fontFamily: 'var(--c01-font-display)',
+    fontSize: size,
+    fontWeight: 500,
+    letterSpacing: '0.16em',
+    lineHeight: 1,
+    display: 'inline-flex',
+    alignItems: 'flex-end',
+    color: ink
+  &#125;;
+  const numerals = &#123;
+    position: 'relative',
+    marginLeft: '0.44em',
+    paddingRight: '0.62em',
+    color: accent
+  &#125;;
+  const frame = &#123;
+    position: 'absolute',
+    left: '-0.02em',
+    bottom: 0,
+    width: '1.606em',
+    height: '1.523em',
+    borderTop: '0.0824em solid ' + accent,
+    borderRight: '0.0824em solid ' + accent
+  &#125;;
+  const tick = &#123;
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    width: '0.0824em',
+    height: '0.412em',
+    background: accent
+  &#125;;
+
+  return (
+    &lt;span style=&#123;root&#125;&gt;
+      &lt;span&gt;CASA&lt;/span&gt;
+      &lt;span style=&#123;numerals&#125;&gt;
+        01
+        &lt;span style=&#123;frame&#125;&gt;
+          &lt;span style=&#123;tick&#125; /&gt;
+        &lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  );
+&#125;
+
+// Marco aislado: ancla de titulares y cierre de bloques.
+// Alto = 0.93 x ancho ; tick = 0.25 x ancho.
+export function BrandFrame(props) &#123;
+  const w = props.w || 56;
+  const stroke = props.stroke || 3;
+  const color = props.color || '#C16017';
+
+  const root = &#123;
+    position: 'relative',
+    display: 'block',
+    width: w,
+    height: w * 0.93,
+    transform: props.flip ? 'scaleY(-1)' : undefined
+  &#125;;
+  const corner = &#123;
+    position: 'absolute',
+    inset: 0,
+    borderTop: stroke + 'px solid ' + color,
+    borderRight: stroke + 'px solid ' + color
+  &#125;;
+  const tick = &#123;
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    width: stroke,
+    height: w * 0.25,
+    background: color
+  &#125;;
+
+  return (
+    &lt;span style=&#123;root&#125;&gt;
+      &lt;span style=&#123;corner&#125; /&gt;
+      &lt;span style=&#123;tick&#125; /&gt;
+    &lt;/span&gt;
+  );
+&#125;</pre>
+    </div>
+
+
+    <div style="padding:26px;background:#FBF1E9;border:1px solid #F4DFCC;border-radius:10px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#8F4410">Pendientes de marca</span>
+      <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:#8F4410">
+        <li><strong style="font-weight:700">Gotham</strong> requiere licencia web. Hasta tenerla, el sistema usa Montserrat. Al obtenerla, sólo cambia <span style="font-family:ui-monospace,monospace;font-size:13px">--c01-font-display</span>.</li>
+        <li>Falta el <strong style="font-weight:700">logotipo vectorial original</strong> (SVG/AI). El componente <span style="font-family:ui-monospace,monospace;font-size:13px">Logo</span> reproduce las proporciones del manual con tipografía viva; sustitúyelo por el SVG oficial cuando esté disponible.</li>
+        <li>Falta <strong style="font-weight:700">banco de fotografía</strong> aprobado. Los placeholders indican encuadre y proporción.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">class Component extends DCLogic {
+  icons() {
+    if (window.lucide) { try { window.lucide.createIcons(); } catch (e) {} }
+  }
+  componentDidMount() {
+    this.icons();
+    this._t = setInterval(() => this.icons(), 600);
+    setTimeout(() => clearInterval(this._t), 6000);
+  }
+  componentDidUpdate() { this.icons(); }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() { return {}; }
+}</script>
+</body>
+</html>
