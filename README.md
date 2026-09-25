@@ -1,13 +1,14 @@
 # CASA 01 · Sistema de diseño
 
-Fundamentos visuales, componentes y tokens para construir los productos digitales de
-CASA 01. Derivado del Manual de identidad corporativa entregado por IGS.
+Manual de marca y sistema de diseño de CASA 01: fundamentos visuales, componentes,
+tokens y una aplicación completa en producto.
 
 **→ https://casa01-design-system.vercel.app**
 
-> **Estado: v1.0 — en revisión.** Este documento está publicado para aprobación del
-> equipo de CASA 01. Hasta que se apruebe, los valores pueden cambiar; no se
-> recomienda consumir los tokens en producción todavía.
+> **Estado: v2.0 — propuesta.** Rebrand más playful de la v1: mismo logotipo, nueva
+> actitud, pensada para una startup que quiere cambiar cómo México y Latinoamérica
+> llegan a su primera vivienda. Hasta que se apruebe, los valores pueden cambiar; no
+> se recomienda consumir los tokens en producción todavía.
 
 El sitio está en `noindex` y no se enlaza desde ningún lado: solo llega quien tenga
 el enlace. Hoy vive en el team de Vercel de Toperty de forma temporal, hasta que
@@ -15,45 +16,45 @@ exista el team de CASA 01.
 
 ## Contenido
 
-El sistema cubre once secciones:
-
-| # | Sección | Qué define |
-|---|---|---|
-| 01 | Marca | Idea de marca, propósito, valores |
-| 02 | Logotipo | Versiones, área de seguridad, tamaño mínimo, usos incorrectos |
-| 03 | Color | Paleta primaria, neutrales, semánticos, reglas de contraste |
-| 04 | Tipografía | Montserrat (display) + Faustina (texto), escala y presets |
-| 05 | Espacio y forma | Escala de espaciado, radios, sombras, contenedores |
-| 06 | Recurso gráfico | "El marco", el elemento gráfico derivado del logotipo |
-| 07 | Iconografía | Estilo, grosor y set base (lucide) |
-| 08 | Componentes | Botones, campos, tarjetas, alertas, badges, tablas |
-| 09 | Patrones | Composiciones recurrentes de producto |
-| 10 | Tono de voz | Cómo escribe CASA 01 |
-| 11 | Tokens para código | Variables CSS `--c01-*` listas para copiar |
+| Sección | Qué define |
+|---|---|
+| Manifiesto | Por qué existe CASA 01 y cómo habla |
+| Logotipo | Qué se mantiene de la v1 y sobre qué fondos va cada versión |
+| Color | Barro y Tinta como base; Cielo, Jacaranda, Nopal y Sol como acentos |
+| Tipografía | Bricolage Grotesque (display), Instrument Serif (acento), Geist (UI) |
+| Trazos | Recursos gráficos en trazo tinta de 1.5 px o color plano |
+| Imagen | Ilustración (el sueño) y fotografía (la prueba) |
+| Componentes | Botones, campos, tarjetas, stickers |
+| Aplicaciones | Landing de casa01.mx con simulador y solicitud interactivos |
+| Para el equipo de producto | Variables CSS `--c01-*` listas para copiar |
 
 ## Marca en corto
 
 | | |
 |---|---|
-| **Arena** (fondo) | `#F2EEEB` |
-| **Azul** (tinta / primario) | `#182631` |
-| **Naranja** (acento / CTA) | `#C16017` |
-| **Display** | Montserrat |
-| **Texto** | Faustina |
+| **Papel** (fondo) | `#F6F0E6` |
+| **Tinta** (texto / base) | `#182631` |
+| **Barro** (acento / CTA) | `#E4661F` |
+| **Naranja logotipo** (solo logo) | `#C16017` |
+| **Display** | Bricolage Grotesque |
+| **Acento** | Instrument Serif (itálica, 1–4 palabras) |
+| **UI** | Geist |
 
-La paleta completa, los neutrales y los colores semánticos están en la sección 03 y,
-como variables CSS, en la sección 11.
+La paleta completa y los tokens de forma están, como variables CSS, en la última
+sección del sitio.
 
 ## Estructura del repo
 
 ```
-index.html      Sitio publicado. Página única, sin build ni dependencias.
-build.py        Regenera index.html a partir del canvas de diseño.
-source/         Canvas de diseño original (.dc.html) y su runtime.
-brand/          Manual de identidad corporativa de CASA 01 (PDF, fuente de verdad).
+index.html      Sitio publicado. HTML autocontenido exportado del canvas de diseño.
+brand/          Manual de identidad corporativa de la v1 (PDF de IGS).
 vercel.json     Configuración del despliegue estático.
-.vercelignore   Al deploy solo sube index.html; source/ y brand/ se quedan en el repo.
+.vercelignore   Lista blanca: al deploy solo suben index.html y vercel.json.
+build.py        Generador de la v1. No usar: sobrescribe index.html con la v1.
+source/         Canvas de la v1 que usa build.py.
 ```
+
+La v1 (Montserrat + Faustina) sigue en el historial de git, en el commit `6144628`.
 
 ## Ver en local
 
@@ -62,25 +63,15 @@ python3 -m http.server 8787
 # abrir http://localhost:8787
 ```
 
-No hay `npm install` ni build: `index.html` es autocontenido. Solo carga desde CDN
-las tipografías (Google Fonts) y los iconos (lucide).
+También funciona abriendo `index.html` directo en el navegador. No hay
+`npm install` ni build: tipografías, imágenes y scripts van embebidos en el HTML y
+se desempacan en el navegador al cargar.
 
 ## Editar
 
-La fuente editable es el canvas `source/Casa01 Design System.dc.html`. Después de
-modificarlo:
-
-```bash
-python3 build.py
-```
-
-`build.py` sube el bloque `<helmet>` del canvas al `<head>`, deja el cuerpo intacto y
-reemplaza la única lógica del canvas (inicializar los iconos) por un script plano. No
-altera ningún estilo ni contenido: lo publicado es idéntico a lo diseñado.
-
-Para cambios menores de copy o color se puede editar `index.html` directamente, pero
-entonces conviene reflejarlos también en el canvas para que no se pierdan en la
-siguiente regeneración.
+`index.html` es un bundle exportado, no se edita a mano. Los cambios se hacen en el
+canvas de diseño; después se exporta de nuevo como HTML autocontenido y se
+reemplaza `index.html` con ese archivo tal cual.
 
 ## Publicar cambios
 
@@ -88,7 +79,6 @@ El proyecto de Vercel **no está conectado a GitHub**, así que un `git push` no
 despliega solo. Para publicar:
 
 ```bash
-python3 build.py          # si tocaste el canvas
 vercel --prod --scope toperty
 ```
 
@@ -98,10 +88,11 @@ team de CASA 01 en Vercel y conectarlo ahí.
 
 ## Pendientes conocidos
 
-- **Aprobación del equipo de CASA 01** sobre paleta, tipografía y componentes.
+- **Aprobación del equipo de CASA 01** sobre la propuesta v2.
 - **Extraer los tokens a un paquete consumible** (`tokens.css` / preset de Tailwind v4)
   para que los repos de producto — sitio web, simulador, formularios — lo importen en
   lugar de copiar valores a mano. Hoy las variables `--c01-*` viven dentro de esta
   página.
-- **Licencias tipográficas:** Montserrat y Faustina son de Google Fonts (SIL Open Font
-  License), sin restricción para uso comercial ni self-hosting.
+- **Licencias tipográficas:** Bricolage Grotesque, Instrument Serif y Geist son de
+  Google Fonts (SIL Open Font License), sin restricción para uso comercial ni
+  self-hosting. Gotham se retira de la comunicación digital.

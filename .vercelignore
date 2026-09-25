@@ -1,6 +1,6 @@
-# Al preview solo sube el sitio (index.html).
-# El material fuente y de marca vive en el repo, no en la URL pública.
-source/
-brand/
-build.py
-README.md
+# Lista blanca: al deploy solo sube el sitio (index.html) y su configuración.
+# El material fuente, de marca, las fuentes con licencia y los archivos de
+# trabajo viven en el repo o en local, no en la URL pública.
+/*
+!index.html
+!vercel.json
