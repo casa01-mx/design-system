@@ -1,0 +1,200 @@
+.head {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(32px, 5vw, 96px);
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+.all {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  margin-bottom: 32px;
+}
+.grid > li {
+  display: grid;
+}
+.card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+  min-height: 240px;
+  padding: clamp(22px, 2.4vw, 32px);
+  border-radius: var(--c01-radius-card);
+  background: var(--card);
+  transition:
+    transform 0.5s var(--c01-ease-out),
+    background-color 0.35s var(--c01-ease-out),
+    color 0.35s var(--c01-ease-out);
+}
+a.card:hover {
+  transform: translateY(-4px);
+  background: var(--c01-verde-profundo);
+  color: var(--c01-crema);
+}
+.cardMuted {
+  background: transparent;
+  border: 1.5px dashed var(--line);
+}
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--c01-crema);
+  color: var(--c01-verde-profundo);
+  transition: background-color 0.35s var(--c01-ease-out);
+}
+a.card:hover .cardIcon {
+  background: var(--c01-verde-brote);
+}
+.cardTitle {
+  font-family: var(--c01-font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: var(--fs-h4);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.cardDesc {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.cardFoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  margin-top: 12px;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.formats {
+  flex: 1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c01-naranja-senal);
+}
+a.card:hover .formats {
+  color: var(--c01-verde-brote);
+}
+.weight {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.cardArrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 3px solid currentColor;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+a.card:hover .cardArrow {
+  background: var(--c01-verde-brote);
+  border-color: var(--c01-verde-brote);
+  color: var(--c01-verde-profundo);
+}
+
+.tokenFiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  margin-bottom: var(--gutter);
+}
+.tokenFile {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--c01-radius-card);
+  border: 1.5px solid var(--line);
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.tokenFile:hover {
+  border-color: var(--c01-verde-brote);
+  background: var(--card);
+}
+.tokenFile > span:first-child {
+  display: grid;
+  gap: 4px;
+}
+.tokenFile strong {
+  font-weight: 600;
+}
+.tokenMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c01-verde-brote);
+}
+.inline {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+}
+.codes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+.code {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: var(--c01-radius-card);
+  background: var(--c01-neutral-900);
+  overflow: hidden;
+}
+.codeHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.code pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--c01-crema);
+}
+
+@media (max-width: 1099px) {
+  .grid,
+  .codes,
+  .tokenFiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 899px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 599px) {
+  .grid,
+  .codes,
+  .tokenFiles {
+    grid-template-columns: 1fr;
+  }
+}
