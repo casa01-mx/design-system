@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
 import { SITE } from "@/lib/site";
-import { Providers } from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -32,16 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`[data-transition-panel]{display:none!important}[data-anim]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
       </head>
-      <body>
-        <a href="#contenido" className="skip">
-          Saltar al contenido
-        </a>
-        <Providers>
-          <Header />
-          <main id="contenido">{children}</main>
-          <Footer />
-        </Providers>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

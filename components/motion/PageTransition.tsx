@@ -22,9 +22,13 @@ interface TransitionValue {
   navigate: (href: string) => void;
 }
 
-const TransitionContext = createContext<TransitionValue>({ ready: true, navigate: () => {} });
+const TransitionContext = createContext<TransitionValue | null>(null);
 
-export const useTransition = () => useContext(TransitionContext);
+/** Fuera del sitio de marca (apps, 404) no hay proveedor: todo está listo y los enlaces navegan normal. */
+export const useTransition = (): TransitionValue & { active: boolean } => {
+  const ctx = useContext(TransitionContext);
+  return ctx ? { ...ctx, active: true } : { ready: true, navigate: () => {}, active: false };
+};
 
 const EASE_RUTA = [0.65, 0, 0.35, 1] as const;
 const COVER_MS = 0.75;
