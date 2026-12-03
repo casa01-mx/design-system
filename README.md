@@ -4,6 +4,10 @@ Estrategia, identidad visual, sistema de diseño y recursos de la nueva marca de
 
 **→ https://casa01-design-system.vercel.app**
 
+**¿Vas a diseñar piezas con Claude?** Conecta este repo y pide que siga
+[`DESIGN.md`](DESIGN.md): ahí están las reglas de color, tipografía, la ruta, formatos y voz.
+Los valores exactos están en `public/tokens/`.
+
 > **Estado: v3.0.** Nueva identidad completa (logo, color, tipografía y concepto «En ruta»),
 > basada en el *Brandbook Casa 01 v1.0* del 3 de diciembre de 2026. Lo que el brandbook no
 > define (neutros, estados, componentes de producto, iconografía y movimiento) está
@@ -135,3 +139,10 @@ Toperty; conviene esperar a que exista el team de Casa 01.
 - **Botones naranja en web:** Crema sobre Naranja Señal da 3.3:1 (solo AA para texto
   grande). Usar tamaño grande o preferir Verde Profundo para la acción principal.
 - **Historial:** la v2 (Barro y Tinta) está en el commit `78c2582`; la v1, en `6144628`.
+
+## Derechos
+
+La marca Casa 01, su logo, sus activos y el brandbook son de Casa 01. Este repositorio es
+público como referencia de trabajo para el equipo y sus proveedores; no concede licencia para
+usar la marca. George Sans Geometric y Gatyhare tienen licencia de uso web para Casa 01: no se
+redistribuyen ni se instalan fuera de ese uso. Poppins es de Google Fonts (SIL Open Font License).
