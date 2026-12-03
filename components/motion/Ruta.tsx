@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring, useTransform, type MotionValue, type UseScrollOptions } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue, type UseScrollOptions } from "motion/react";
 
 export interface RutaNode {
   /** Posición a lo largo del trazo, de 0 a 1. */
@@ -33,8 +33,11 @@ export function Ruta({ d, viewBox, nodes = [], stroke = 4, className, progress, 
   const svgRef = useRef<SVGSVGElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const { scrollYProgress } = useScroll({ target: svgRef as unknown as React.RefObject<HTMLElement>, offset: offset ?? ["start 85%", "end 50%"] });
+  const reduce = useReducedMotion() ?? false;
+  const full = useMotionValue(1);
   const raw = progress ?? scrollYProgress;
-  const p = useSpring(raw, { stiffness: 140, damping: 32, restDelta: 0.0005 });
+  const smooth = useSpring(raw, { stiffness: 140, damping: 32, restDelta: 0.0005 });
+  const p = reduce && !progress ? full : smooth;
   const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
 
   useEffect(() => {

@@ -9,13 +9,13 @@ import styles from "./Animated.module.css";
 
 /** Barra de arquetipo: Explorador 70 % · Creador 30 %. */
 export function ArchetypeBar() {
-  const { ref, show } = useShow<HTMLDivElement>();
+  const { ref, show, reduce } = useShow<HTMLDivElement>();
   return (
     <div ref={ref} className={styles.arch} role="img" aria-label="Explorador 70 %, Creador 30 %">
       <motion.div
         className={styles.explorer}
         data-anim
-        initial={{ width: "50%" }}
+        initial={reduce ? false : { width: "50%" }}
         animate={{ width: show ? "70%" : "50%" }}
         transition={{ duration: 1.4, ease: EASE_RUTA, delay: 0.2 }}
       >
@@ -37,7 +37,7 @@ const TRAITS = [
 
 /** Escalas de personalidad: el nodo se desliza a su posición. */
 export function Personality() {
-  const { ref, show } = useShow<HTMLDivElement>();
+  const { ref, show, reduce } = useShow<HTMLDivElement>();
   return (
     <div ref={ref} className={styles.traits}>
       {TRAITS.map((t, i) => (
@@ -47,7 +47,7 @@ export function Personality() {
             <motion.span
               className={styles.knob}
               data-anim
-              initial={{ left: "50%" }}
+              initial={reduce ? false : { left: "50%" }}
               animate={{ left: show ? `${t.at * 100}%` : "50%" }}
               transition={{ duration: 1.2, ease: EASE_OUT, delay: 0.2 + i * 0.12 }}
             />
@@ -72,7 +72,7 @@ const VALUE = [
 
 /** Propuesta de valor: lo que el cliente quiere → lo que Casa 01 entrega. */
 export function ValueTable() {
-  const { ref, show } = useShow<HTMLDivElement>();
+  const { ref, show, reduce } = useShow<HTMLDivElement>();
   return (
     <div ref={ref} className={styles.value} role="table" aria-label="Propuesta de valor">
       <div className={styles.valueHead} role="row">
@@ -85,7 +85,7 @@ export function ValueTable() {
           <motion.span
             role="cell"
             data-anim
-            initial={{ opacity: 0, x: -16 }}
+            initial={reduce ? false : { opacity: 0, x: -16 }}
             animate={show ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
             transition={{ duration: 0.7, ease: EASE_OUT, delay: i * 0.12 }}
           >
@@ -95,14 +95,14 @@ export function ValueTable() {
             <motion.span
               className={styles.linkLine}
               data-anim
-              initial={{ scaleX: 0 }}
+              initial={reduce ? false : { scaleX: 0 }}
               animate={{ scaleX: show ? 1 : 0 }}
               transition={{ duration: 0.8, ease: EASE_RUTA, delay: 0.2 + i * 0.12 }}
             />
             <motion.span
               className={styles.linkNode}
               data-anim
-              initial={{ scale: 0 }}
+              initial={reduce ? false : { scale: 0 }}
               animate={{ scale: show ? 1 : 0 }}
               transition={{ duration: 0.5, ease: EASE_POP, delay: 0.85 + i * 0.12 }}
             >
@@ -113,7 +113,7 @@ export function ValueTable() {
             role="cell"
             className={styles.give}
             data-anim
-            initial={{ opacity: 0, x: 16 }}
+            initial={reduce ? false : { opacity: 0, x: 16 }}
             animate={show ? { opacity: 1, x: 0 } : { opacity: 0, x: 16 }}
             transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.5 + i * 0.12 }}
           >

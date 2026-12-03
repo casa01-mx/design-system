@@ -16,7 +16,7 @@ interface RevealProps {
 
 /** Aparición al entrar en pantalla: opacidad + subida corta. */
 export function Reveal({ children, className, delay = 0, y = 28, as = "div", style }: RevealProps) {
-  const { ref, show } = useShow<HTMLElement>();
+  const { ref, show, reduce } = useShow<HTMLElement>();
   const Comp = motion[as] as typeof motion.div;
   return (
     <Comp
@@ -24,7 +24,7 @@ export function Reveal({ children, className, delay = 0, y = 28, as = "div", sty
       className={className}
       style={style}
       data-anim
-      initial={{ opacity: 0, y }}
+      initial={reduce ? false : { opacity: 0, y }}
       animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y }}
       transition={{ duration: 0.9, ease: EASE_OUT, delay }}
     >

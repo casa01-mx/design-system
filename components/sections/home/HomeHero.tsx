@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Arc } from "@/components/brand/Arc";
 import { Logo } from "@/components/brand/Logo";
 import { useTransition } from "@/components/motion/PageTransition";
@@ -10,7 +10,9 @@ import { SITE } from "@/lib/site";
 import styles from "./HomeHero.module.css";
 
 export function HomeHero() {
-  const { ready } = useTransition();
+  const { ready: transitionReady } = useTransition();
+  const reduce = useReducedMotion() ?? false;
+  const ready = transitionReady || reduce;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const logoY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
@@ -19,7 +21,7 @@ export function HomeHero() {
   const arcR = useTransform(scrollYProgress, [0, 1], [-6, 10]);
 
   const show = (delay: number) => ({
-    initial: { opacity: 0, y: 16 },
+    initial: reduce ? false : { opacity: 0, y: 16 },
     animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
     transition: { duration: 0.9, ease: EASE_OUT, delay },
   });
@@ -47,7 +49,7 @@ export function HomeHero() {
         <motion.div
           className={styles.logoWrap}
           data-anim
-          initial={{ clipPath: "inset(-10% 100% -10% 0%)" }}
+          initial={reduce ? false : { clipPath: "inset(-10% 100% -10% 0%)" }}
           animate={{ clipPath: ready ? "inset(-10% 0% -10% 0%)" : "inset(-10% 100% -10% 0%)" }}
           transition={{ duration: 1.6, ease: EASE_RUTA, delay: 0.15 }}
         >

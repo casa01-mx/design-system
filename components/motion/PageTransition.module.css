@@ -9,6 +9,7 @@
   will-change: clip-path;
 }
 .iso {
+  color: var(--c01-verde-brote);
   width: clamp(64px, 8vw, 104px);
   height: auto;
 }

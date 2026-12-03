@@ -40,7 +40,7 @@ export const plainTitle = (text: string) => text.replace(/\[(.+?)\]/g, "$1").rep
 
 /** Título en George con la letra intervenida en Gatyhare. Se revela palabra por palabra. */
 export function Title({ text, as: Tag = "h2", size = "h2", className, delay = 0 }: TitleProps) {
-  const { ref, show } = useShow<HTMLHeadingElement>("0px 0px -8% 0px");
+  const { ref, show, reduce } = useShow<HTMLHeadingElement>("0px 0px -8% 0px");
   const lines = text.split("\n").map((l) => l.split(" ").filter(Boolean));
   let i = 0;
 
@@ -56,7 +56,7 @@ export function Title({ text, as: Tag = "h2", size = "h2", className, delay = 0 
                   <motion.span
                     className={styles.word}
                     data-anim
-                    initial={{ y: "108%" }}
+                    initial={reduce ? false : { y: "108%" }}
                     animate={show ? { y: "0%" } : { y: "108%" }}
                     transition={{ duration: 1, ease: EASE_OUT, delay: d }}
                   >
@@ -66,7 +66,7 @@ export function Title({ text, as: Tag = "h2", size = "h2", className, delay = 0 
                           key={si}
                           className={`g ${styles.g}`}
                           data-anim
-                          initial={{ opacity: 0, scale: 0.35, rotate: -18 }}
+                          initial={reduce ? false : { opacity: 0, scale: 0.35, rotate: -18 }}
                           animate={show ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.35, rotate: -18 }}
                           transition={{ duration: 0.8, ease: EASE_POP, delay: d + 0.45 }}
                         >
