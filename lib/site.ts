@@ -41,6 +41,13 @@ export const parts: Part[] = [
   },
   {
     n: "IV",
+    href: "/producto/",
+    label: "Producto",
+    title: "P[r]oducto",
+    summary: "CRM y portales: un tema sobrio para las herramientas del equipo y de los clientes.",
+  },
+  {
+    n: "V",
     href: "/recursos/",
     label: "Recursos",
     title: "Rec[u]rsos",
@@ -48,7 +55,7 @@ export const parts: Part[] = [
   },
 ];
 
-export const chapters: Record<"estrategia" | "identidad" | "sistema" | "recursos", Chapter[]> = {
+export const chapters: Record<"estrategia" | "identidad" | "sistema" | "producto" | "recursos", Chapter[]> = {
   estrategia: [
     { id: "por-que", n: "01", label: "Por qué existe" },
     { id: "a-quien", n: "02", label: "A quién le hablamos" },
@@ -77,6 +84,14 @@ export const chapters: Record<"estrategia" | "identidad" | "sistema" | "recursos
     { id: "iconografia", n: "S5", label: "Iconografía" },
     { id: "movimiento", n: "S6", label: "Movimiento" },
     { id: "en-producto", n: "S7", label: "En producto" },
+  ],
+  producto: [
+    { id: "principios-producto", n: "P1", label: "Principios" },
+    { id: "tema", n: "P2", label: "Tema de producto" },
+    { id: "estados", n: "P3", label: "Estados" },
+    { id: "graficas", n: "P4", label: "Gráficas" },
+    { id: "apps", n: "P5", label: "Las tres apps" },
+    { id: "aprendizajes", n: "P6", label: "Qué mejoramos" },
   ],
   recursos: [
     { id: "kit", n: "18", label: "Kit de descargas" },

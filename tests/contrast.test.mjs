@@ -45,3 +45,10 @@ test("el texto secundario y los estados son legibles sobre Crema y blanco", () =
     assert.ok(contrastRatio(states.error.ink, states.error.soft) >= 4.5, "error sobre su fondo suave");
   }
 });
+
+test("los tonos de insignia del producto son legibles (AA)", async () => {
+  const { tonos } = await import("../lib/tokens.ts");
+  for (const [k, c] of Object.entries(tonos)) {
+    assert.ok(contrastRatio(c.fg, c.bg) >= 4.5, `tono ${k}: ${contrastRatio(c.fg, c.bg).toFixed(2)}`);
+  }
+});

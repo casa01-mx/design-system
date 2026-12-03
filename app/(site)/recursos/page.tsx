@@ -96,7 +96,7 @@ export default function Recursos() {
   return (
     <>
       <ChapterRail chapters={chapters.recursos} />
-      <PartHero index={3} />
+      <PartHero index={4} />
 
       <Chapter id="kit" n="18" label="Kit de descargas">
         <div className={s.head}>

@@ -63,3 +63,12 @@
 .step[data-state="done"] .label {
   color: var(--fg);
 }
+@media (max-width: 599px) {
+  .stepper {
+    --size: 34px;
+  }
+  .label {
+    letter-spacing: 0.03em;
+    font-size: 10.5px;
+  }
+}

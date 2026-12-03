@@ -20,8 +20,19 @@ team de Casa 01.
 | Portada | Logo, manifiesto, concepto «En ruta», paleta y acceso a las cuatro partes |
 | I · Estrategia | Por qué existe, cómo funciona, público y buyer personas, propuesta de valor, arquetipo, manifiesto, voz y tono, lenguaje y datos vigentes |
 | II · Identidad visual | Logo y sus usos, isotipo, color, tipografía y letra intervenida, la ruta, fotografía, formatos, aplicaciones y lo que no hacemos |
-| III · Sistema de diseño | Principios, tokens, componentes vivos, iconografía, movimiento y un ejemplo en producto con simulador |
-| IV · Recursos | Kit de descargas y tokens en CSS, Tailwind v4 y JSON |
+| III · Sistema de diseño | Principios, tokens, componentes vivos, **formularios** (réplica funcional del formulario General de `application-form-casa01`), iconografía, movimiento y un ejemplo en producto con simulador |
+| IV · Producto | Tema sobrio para apps internas y portales (solo Poppins, color de marca en la estructura), mapa único de estados, gráficas y lo que mejoramos respecto a Toperty |
+| V · Recursos | Kit de descargas y tokens en CSS, Tailwind v4 y JSON |
+
+### Apps de ejemplo
+
+Navegables, con datos ficticios y sin guardar nada. Cada vista tiene su URL (`#vista`).
+
+| Ruta | Qué replica |
+|---|---|
+| `/apps/crm/` | El CRM de Casa 01 (`casa01-lead-outbound-system`): pipeline de 9 etapas, detalle del lead con la actividad de los agentes, dashboard, inventario de aliados, entregas y crons, equipo |
+| `/apps/portal/` | Portal de clientes, a partir de `toperty-platform`: inicio con la ruta, mi vivienda y plan de pagos, pagos por SPEI y pendientes, documentos, configuración |
+| `/apps/admin/` | Portal administrativo, a partir de `toperty-platform`: viviendas y acta de cierre, seguimiento, pagos, contratos y firma, notificaciones |
 
 ## Marca en corto
 
@@ -44,10 +55,16 @@ Next.js 16 (App Router, export estático) · React 19 · Motion (animaciones) ·
 ## Estructura del repo
 
 ```
-app/                 Páginas: portada, estrategia, identidad, sistema, recursos y 404
+app/(site)/          Sitio de marca: portada, estrategia, identidad, sistema, producto, recursos
+app/(apps)/apps/     Apps de ejemplo: crm, portal, admin (layout de aplicación, sin scroll suave)
 components/brand/    Logo, isotipo, arco e íconos (SVG inline con currentColor)
 components/motion/   Transición de página, títulos, ruta, revelados, índice lateral
-components/ui/       Componentes del sistema (botón, campos, tabs, modal, avisos…)
+components/ui/       Componentes del sistema (botón, campos, carga de archivos, tabs, modal, avisos…)
+components/forms/    Formulario de una pregunta por pantalla (Wizard)
+components/apps/     Kit de producto (marco, tabla, insignias, KPI, gráficas) y las tres apps
+lib/forms/           Motor de formularios y el formulario General (réplica de application-form-casa01)
+lib/validaciones.ts  CURP, RFC, celular, CP, correo y mayoría de edad para México
+lib/demo.ts          Datos ficticios de las apps
 components/sections/ Contenido de cada página
 lib/tokens.ts        Fuente única de los tokens
 lib/simulador.ts     Lógica del ejemplo en producto (solo datos vigentes del brandbook)
@@ -101,6 +118,13 @@ Toperty; conviene esperar a que exista el team de Casa 01.
 
 ## Pendientes conocidos
 
+- **Datos que no coinciden entre el brandbook y producción** (el sitio de marca usa los del
+  brandbook; el formulario de ejemplo, los de producción):
+  - Programa: «Renta con opción a compra» (brandbook) vs. «Renta para Comprar» (formularios y landing).
+  - Ingreso mínimo: $50,000 sumados entre hasta 2 personas vs. $50,000 **por persona**, hasta 3.
+  - Valor de la vivienda: $4M a $6M vs. $2M a $6M.
+- **Migrar los formularios y el CRM de Casa 01 a la v3:** hoy usan los tokens de la v2
+  (Papel, Tinta, Barro, Bricolage).
 - **Aprobación de las propuestas** del sistema: neutros, estados (incluido el naranja de
   error `#B64A0D`), componentes de producto, íconos nuevos y movimiento.
 - **Fotografía:** el kit trae solo piezas compuestas (con texto y logo). Hace falta un

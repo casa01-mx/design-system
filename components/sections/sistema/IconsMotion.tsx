@@ -14,7 +14,7 @@ import { motion as motionTokens } from "@/lib/tokens";
 import { Origin } from "./TokensSection";
 import s from "./sistema.module.css";
 
-const GROUPS: IconDef["group"][] = ["Navegación", "Modelo", "Vivienda", "Amenidades", "Personas", "Estado", "Contacto"];
+const GROUPS: IconDef["group"][] = ["Navegación", "Modelo", "Vivienda", "Amenidades", "Personas", "Estado", "Contacto", "Producto"];
 
 function svgMarkup(name: IconName, size: number) {
   const sw = size <= 16 ? 2 : size >= 32 ? 1.5 : 1.75;

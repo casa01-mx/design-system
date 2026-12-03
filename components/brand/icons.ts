@@ -8,7 +8,7 @@
  */
 export interface IconDef {
   label: string;
-  group: "Navegación" | "Modelo" | "Vivienda" | "Amenidades" | "Personas" | "Estado" | "Contacto";
+  group: "Navegación" | "Modelo" | "Vivienda" | "Amenidades" | "Personas" | "Estado" | "Contacto" | "Producto";
   origen: "v2" | "nuevo";
   svg: string;
 }
@@ -67,6 +67,18 @@ export const icons = {
   whatsapp: { label: "WhatsApp", group: "Contacto", origen: "v2", svg: '<path d="M3.25 20.75 4.6 16.55a8.6 8.6 0 1 1 3.3 3.05l-4.65 1.15Z"/><path d="M9.5 8.35h.7l1.2 1.9-1 1.3a6.2 6.2 0 0 0 2.3 2.3l1.3-1 1.9 1.2v1.5a.95.95 0 0 1-.95.75 7.2 7.2 0 0 1-6.2-6.2.95.95 0 0 1 .75-.95Z"/>' },
   correo: { label: "Correo", group: "Contacto", origen: "nuevo", svg: '<rect x="3.25" y="5.25" width="17.5" height="13.5" rx="2"/><path d="m4 7.5 8 5.5 8-5.5"/>' },
   telefono: { label: "Teléfono", group: "Contacto", origen: "nuevo", svg: '<path d="M8.1 3.75H5.5a1.75 1.75 0 0 0-1.75 1.9 16.6 16.6 0 0 0 14.6 14.6 1.75 1.75 0 0 0 1.9-1.75v-2.6a1.5 1.5 0 0 0-1.2-1.47l-2.9-.6a1.5 1.5 0 0 0-1.4.42l-1.1 1.1a12.5 12.5 0 0 1-4.6-4.6l1.1-1.1a1.5 1.5 0 0 0 .42-1.4l-.6-2.9A1.5 1.5 0 0 0 8.1 3.75Z"/>' },
+
+  // Producto (apps internas y portales)
+  campana: { label: "Notificaciones", group: "Producto", origen: "nuevo", svg: '<path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15L6 16.5Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>' },
+  engrane: { label: "Configuración", group: "Producto", origen: "nuevo", svg: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>' },
+  tablero: { label: "Tablero", group: "Producto", origen: "nuevo", svg: '<rect x="3.75" y="4.5" width="4.5" height="15" rx="1.25"/><rect x="9.75" y="4.5" width="4.5" height="10" rx="1.25"/><rect x="15.75" y="4.5" width="4.5" height="12.5" rx="1.25"/>' },
+  grafica: { label: "Analítica", group: "Producto", origen: "nuevo", svg: '<path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 4.5-6"/>' },
+  edificio: { label: "Inventario", group: "Producto", origen: "nuevo", svg: '<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 7.5h2M13 7.5h2M9 11h2M13 11h2M9 14.5h2M13 14.5h2M10.5 20.5v-2.5h3v2.5"/>' },
+  actividad: { label: "Actividad", group: "Producto", origen: "nuevo", svg: '<path d="M3.5 12h3.5l2.5-6 5 12 2.5-6h3.5"/>' },
+  tarjeta: { label: "Pagos", group: "Producto", origen: "nuevo", svg: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 14.5h3"/>' },
+  carpeta: { label: "Documentos", group: "Producto", origen: "nuevo", svg: '<path d="M3.75 7.5A1.75 1.75 0 0 1 5.5 5.75h4l2 2.25h7A1.75 1.75 0 0 1 20.25 9.75v8.5A1.75 1.75 0 0 1 18.5 20h-13a1.75 1.75 0 0 1-1.75-1.75Z"/>' },
+  pausa: { label: "Pausar", group: "Producto", origen: "nuevo", svg: '<circle cx="12" cy="12" r="8.25"/><path d="M10 9v6M14 9v6"/>' },
+  chat: { label: "Conversación", group: "Producto", origen: "nuevo", svg: '<path d="M4.5 18.5V7A2.25 2.25 0 0 1 6.75 4.75h10.5A2.25 2.25 0 0 1 19.5 7v7a2.25 2.25 0 0 1-2.25 2.25H8.5Z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>' },
 } satisfies Record<string, IconDef>;
 
 export type IconName = keyof typeof icons;

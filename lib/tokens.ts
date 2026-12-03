@@ -246,3 +246,75 @@ export const layout = {
   gutter: { desktop: 32, mobile: 16 },
   margin: { desktop: 96, mobile: 20 },
 } as const;
+
+/* ── Producto interno (CRM, portales): tema sobrio · propuesta ─────────── */
+
+/**
+ * Apps internas y portales: solo Poppins (sin George ni Gatyhare), color de
+ * marca en la estructura (barra lateral, acción principal, estados) y
+ * densidad media. Poppins no trae cifras tabulares: los números van
+ * alineados a la derecha.
+ */
+export const producto = {
+  type: [
+    { token: "app-page", name: "Título de página", size: 24, weight: 600, lineHeight: 1.25, tracking: "-0.01em" },
+    { token: "app-section", name: "Título de sección", size: 18, weight: 600, lineHeight: 1.3, tracking: "-0.005em" },
+    { token: "app-kpi", name: "Cifra de KPI", size: 28, weight: 600, lineHeight: 1.1, tracking: "-0.02em" },
+    { token: "app-body", name: "Cuerpo", size: 14, weight: 400, lineHeight: 1.5, tracking: "0" },
+    { token: "app-table", name: "Tabla", size: 13, weight: 400, lineHeight: 1.4, tracking: "0" },
+    { token: "app-label", name: "Etiqueta", size: 12, weight: 500, lineHeight: 1.3, tracking: "0.01em" },
+    { token: "app-overline", name: "Sobretítulo", size: 11, weight: 600, lineHeight: 1.2, tracking: "0.12em" },
+  ],
+  radius: { control: 10, card: 16, panel: 20, pill: 999 },
+  surface: {
+    app: "#F4F4F4",
+    card: "#FFFFFF",
+    sunken: "#EDEFEF",
+    sidebar: "#0E4C4B",
+    border: "#E4E8E8",
+    borderStrong: "#D4DCDC",
+  },
+  density: { row: 48, rowCompact: 40, control: 36, controlLg: 44, sidebar: 248, topbar: 60 },
+  /** Series de gráficas, en este orden. Máximo cuatro por gráfica. */
+  chart: ["#0E4C4B", "#AAC655", "#E45C10", "#FACD4C", "#6A8F8F", "#B4C5C5"],
+} as const;
+
+export type Tono = "neutro" | "info" | "espera" | "exito" | "fuerte" | "error";
+
+/** Tonos de insignia: fondo suave + texto oscuro + punto. «fuerte» es sólido. */
+export const tonos: Record<Tono, { bg: string; fg: string; dot: string }> = {
+  neutro: { bg: "#E4E8E8", fg: "#316564", dot: "#8DA8A8" },
+  info: { bg: "#DCE9E8", fg: "#0E4C4B", dot: "#0E4C4B" },
+  espera: { bg: "#FEF5DB", fg: "#0E4C4B", dot: "#E6BD46" },
+  exito: { bg: "#EEF4DD", fg: "#0E4C4B", dot: "#AAC655" },
+  fuerte: { bg: "#0E4C4B", fg: "#F4F4F4", dot: "#AAC655" },
+  error: { bg: "#FCEBE2", fg: "#B64A0D", dot: "#B64A0D" },
+};
+
+/** Mapa único estado → tono. Ninguna pantalla elige colores a mano. */
+export const estados: Record<string, Record<string, Tono>> = {
+  "Pipeline (CRM)": {
+    "Pre-aprobado": "neutro",
+    Contactado: "info",
+    Visita: "info",
+    Documentos: "espera",
+    "Estudio de crédito": "espera",
+    Aprobado: "exito",
+    Firma: "exito",
+    "Inmueble entregado": "exito",
+    "Cliente activo": "fuerte",
+    "Error en número": "error",
+  },
+  Pagos: { Pendiente: "espera", Pagado: "exito", Fallido: "error", Expirado: "neutro" },
+  Obligaciones: {
+    "Al día": "exito",
+    "En revisión": "info",
+    "Por vencer": "espera",
+    Vencida: "error",
+    "Con inconsistencia": "error",
+    "Sin fecha": "neutro",
+  },
+  Seguimiento: { Hecho: "exito", Falta: "error", "Pago a plazos": "espera", "No aplica": "neutro" },
+  Firma: { Firmado: "fuerte", "Pendiente de firma": "espera", "Falta firma Casa 01": "espera", Rechazado: "error", Vencido: "neutro" },
+  Inventario: { Disponible: "exito", Apartado: "espera", Vendido: "neutro" },
+};

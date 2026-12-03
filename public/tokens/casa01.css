@@ -112,6 +112,56 @@
   --c01-ruta-stroke: 4px;
   --c01-ruta-node: 24px;
 
+  /* Producto interno · propuesta */
+  --c01-text-app-page: 24px; /* Título de página */
+  --c01-text-app-page-weight: 600;
+  --c01-text-app-section: 18px; /* Título de sección */
+  --c01-text-app-section-weight: 600;
+  --c01-text-app-kpi: 28px; /* Cifra de KPI */
+  --c01-text-app-kpi-weight: 600;
+  --c01-text-app-body: 14px; /* Cuerpo */
+  --c01-text-app-body-weight: 400;
+  --c01-text-app-table: 13px; /* Tabla */
+  --c01-text-app-table-weight: 400;
+  --c01-text-app-label: 12px; /* Etiqueta */
+  --c01-text-app-label-weight: 500;
+  --c01-text-app-overline: 11px; /* Sobretítulo */
+  --c01-text-app-overline-weight: 600;
+  --c01-app-radius-control: 10px;
+  --c01-app-radius-card: 16px;
+  --c01-app-radius-panel: 20px;
+  --c01-app-radius-pill: 999px;
+  --c01-app-app: #F4F4F4;
+  --c01-app-card: #FFFFFF;
+  --c01-app-sunken: #EDEFEF;
+  --c01-app-sidebar: #0E4C4B;
+  --c01-app-border: #E4E8E8;
+  --c01-app-border-strong: #D4DCDC;
+  --c01-chart-1: #0E4C4B;
+  --c01-chart-2: #AAC655;
+  --c01-chart-3: #E45C10;
+  --c01-chart-4: #FACD4C;
+  --c01-chart-5: #6A8F8F;
+  --c01-chart-6: #B4C5C5;
+  --c01-tono-neutro-bg: #E4E8E8;
+  --c01-tono-neutro-fg: #316564;
+  --c01-tono-neutro-dot: #8DA8A8;
+  --c01-tono-info-bg: #DCE9E8;
+  --c01-tono-info-fg: #0E4C4B;
+  --c01-tono-info-dot: #0E4C4B;
+  --c01-tono-espera-bg: #FEF5DB;
+  --c01-tono-espera-fg: #0E4C4B;
+  --c01-tono-espera-dot: #E6BD46;
+  --c01-tono-exito-bg: #EEF4DD;
+  --c01-tono-exito-fg: #0E4C4B;
+  --c01-tono-exito-dot: #AAC655;
+  --c01-tono-fuerte-bg: #0E4C4B;
+  --c01-tono-fuerte-fg: #F4F4F4;
+  --c01-tono-fuerte-dot: #AAC655;
+  --c01-tono-error-bg: #FCEBE2;
+  --c01-tono-error-fg: #B64A0D;
+  --c01-tono-error-dot: #B64A0D;
+
   /* Movimiento */
   --c01-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --c01-ease-ruta: cubic-bezier(0.65, 0, 0.35, 1);

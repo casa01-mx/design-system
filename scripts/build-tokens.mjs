@@ -58,6 +58,20 @@ function cssVars() {
   add("ruta-stroke", `${t.ruta.stroke}px`);
   add("ruta-node", `${t.ruta.node}px`);
 
+  v.push("", "  /* Producto interno · propuesta */");
+  for (const s of t.producto.type) {
+    add(`text-${s.token}`, `${s.size}px`, s.name);
+    add(`text-${s.token}-weight`, String(s.weight));
+  }
+  for (const [k, n] of Object.entries(t.producto.radius)) add(`app-radius-${k}`, `${n}px`);
+  for (const [k, hex] of Object.entries(t.producto.surface)) add(`app-${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}`, hex);
+  t.producto.chart.forEach((hex, i) => add(`chart-${i + 1}`, hex));
+  for (const [k, c] of Object.entries(t.tonos)) {
+    add(`tono-${k}-bg`, c.bg);
+    add(`tono-${k}-fg`, c.fg);
+    add(`tono-${k}-dot`, c.dot);
+  }
+
   v.push("", "  /* Movimiento */");
   for (const [k, e] of Object.entries(t.motion.ease)) add(`ease-${k}`, e.value);
   for (const [k, d] of Object.entries(t.motion.duration)) add(`duration-${k}`, `${d.ms}ms`);
@@ -110,6 +124,9 @@ const json = {
   motion: t.motion,
   layout: t.layout,
   contrastPairs: t.pairs,
+  producto: t.producto,
+  tonos: t.tonos,
+  estados: t.estados,
 };
 
 const write = (rel, content) => {
