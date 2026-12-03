@@ -1,11 +1,12 @@
 import { brandPaths } from "./paths";
 
 /** Isotipo: la casa con el «01» calado. */
-export function Isotipo({ className, title }: { className?: string; title?: string }) {
+export function Isotipo({ className, title, style }: { className?: string; title?: string; style?: React.CSSProperties }) {
   return (
     <svg
       viewBox={brandPaths.isotipo.viewBox}
       className={className}
+      style={style}
       fill="currentColor"
       role={title ? "img" : undefined}
       aria-label={title}

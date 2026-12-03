@@ -7,13 +7,14 @@ interface LogoProps {
   title?: string;
   /** Color del descriptor si es distinto del logotipo (aplicaciones de acento). */
   descriptorColor?: string;
+  style?: React.CSSProperties;
 }
 
 /** Logo oficial, dibujado inline con currentColor. */
-export function Logo({ descriptor = true, className, title = "Casa 01", descriptorColor }: LogoProps) {
+export function Logo({ descriptor = true, className, title = "Casa 01", descriptorColor, style }: LogoProps) {
   const src = descriptor ? brandPaths.logo : brandPaths.logoSolo;
   return (
-    <svg viewBox={src.viewBox} className={className} role="img" aria-label={title} fill="currentColor">
+    <svg viewBox={src.viewBox} className={className} style={style} role="img" aria-label={title} fill="currentColor">
       <path d={src.paths[0]} />
       {descriptor && <path d={src.paths[1]} fill={descriptorColor ?? "currentColor"} />}
     </svg>
