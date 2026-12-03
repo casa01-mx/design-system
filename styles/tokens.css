@@ -1,0 +1,120 @@
+/* Casa 01 · Tokens CSS · v3.0.0
+ * Generado desde lib/tokens.ts. No editar a mano.
+ * Tipografías: George Sans Geometric, Gatyhare y Poppins (cárgalas con @font-face).
+ */
+:root {
+  /* Paleta · brandbook */
+  --c01-verde-profundo: #0E4C4B; /* 55 % */
+  --c01-crema: #F4F4F4; /* 30 % */
+  --c01-verde-brote: #AAC655; /* 8 % */
+  --c01-naranja-senal: #E45C10; /* 5 % */
+  --c01-amarillo-sol: #FACD4C; /* 2 % */
+  --c01-blanco: #FFFFFF; /* tarjetas sobre Crema */
+
+  /* Neutros · propuesta (Verde Profundo sobre Crema) */
+  --c01-neutral-0: #FFFFFF;
+  --c01-neutral-50: #EDEFEF;
+  --c01-neutral-100: #E4E8E8;
+  --c01-neutral-200: #D4DCDC;
+  --c01-neutral-300: #B4C5C5;
+  --c01-neutral-400: #8DA8A8;
+  --c01-neutral-500: #6A8F8F;
+  --c01-neutral-600: #457474;
+  --c01-neutral-700: #316564;
+  --c01-neutral-800: #0E4C4B;
+  --c01-neutral-900: #0A3534;
+
+  /* Estados · propuesta */
+  --c01-success: #AAC655;
+  --c01-success-ink: #0E4C4B;
+  --c01-success-soft: #EEF4DD;
+  --c01-warning: #FACD4C;
+  --c01-warning-ink: #0E4C4B;
+  --c01-warning-soft: #FEF5DB;
+  --c01-error: #B64A0D;
+  --c01-error-ink: #B64A0D;
+  --c01-error-soft: #FCEBE2;
+  --c01-info: #0E4C4B;
+  --c01-info-ink: #0E4C4B;
+  --c01-info-soft: #E4E8E8;
+
+  /* Interacción · propuesta */
+  --c01-verde-profundo-hover: #0B3E3E;
+  --c01-verde-brote-hover: #99B24C;
+  --c01-naranja-senal-hover: #C9510E;
+  --c01-amarillo-sol-hover: #E6BD46;
+  --c01-focus: #E45C10;
+
+  /* Tipografía */
+  --c01-font-display: "George Sans Geometric", "Poppins", sans-serif;
+  --c01-font-accent: "Gatyhare", "George Sans Geometric", sans-serif;
+  --c01-font-text: "Poppins", system-ui, sans-serif;
+  --c01-text-display: 120px; /* Display (sitio) */
+  --c01-text-display-leading: 0.92;
+  --c01-text-display-tracking: -0.05em;
+  --c01-text-display-weight: 600;
+  --c01-text-title: 64px; /* Título */
+  --c01-text-title-leading: 0.98;
+  --c01-text-title-tracking: -0.05em;
+  --c01-text-title-weight: 600;
+  --c01-text-highlight: 40px; /* Destacado */
+  --c01-text-highlight-leading: 1.05;
+  --c01-text-highlight-tracking: -0.04em;
+  --c01-text-highlight-weight: 600;
+  --c01-text-subtitle: 28px; /* Subtítulo */
+  --c01-text-subtitle-leading: 1.15;
+  --c01-text-subtitle-tracking: -0.03em;
+  --c01-text-subtitle-weight: 600;
+  --c01-text-lead: 22px; /* Entrada */
+  --c01-text-lead-leading: 1.5;
+  --c01-text-lead-tracking: 0;
+  --c01-text-lead-weight: 300;
+  --c01-text-body: 16px; /* Apoyo / cuerpo */
+  --c01-text-body-leading: 1.6;
+  --c01-text-body-tracking: 0.02em;
+  --c01-text-body-weight: 400;
+  --c01-text-small: 13px; /* Nota */
+  --c01-text-small-leading: 1.5;
+  --c01-text-small-tracking: 0.02em;
+  --c01-text-small-weight: 400;
+  --c01-text-eyebrow: 13px; /* Antetítulo */
+  --c01-text-eyebrow-leading: 1.2;
+  --c01-text-eyebrow-tracking: 0.25em;
+  --c01-text-eyebrow-weight: 600;
+  --c01-text-pill: 14px; /* Píldora */
+  --c01-text-pill-leading: 1.2;
+  --c01-text-pill-tracking: 0.03em;
+  --c01-text-pill-weight: 500;
+  --c01-text-button: 14px; /* Botón */
+  --c01-text-button-leading: 1;
+  --c01-text-button-tracking: 0.2em;
+  --c01-text-button-weight: 700;
+
+  /* Espacio, radios y ruta */
+  --c01-space-4: 4px;
+  --c01-space-8: 8px;
+  --c01-space-16: 16px;
+  --c01-space-24: 24px;
+  --c01-space-32: 32px;
+  --c01-space-48: 48px;
+  --c01-space-64: 64px;
+  --c01-space-96: 96px;
+  --c01-space-128: 128px;
+  --c01-space-160: 160px;
+  --c01-radius-tile: 16px;
+  --c01-radius-card: 24px;
+  --c01-radius-photo: 40px;
+  --c01-radius-pill: 999px;
+  --c01-ruta-stroke: 4px;
+  --c01-ruta-node: 24px;
+
+  /* Movimiento */
+  --c01-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --c01-ease-ruta: cubic-bezier(0.65, 0, 0.35, 1);
+  --c01-ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --c01-duration-instant: 160ms;
+  --c01-duration-fast: 240ms;
+  --c01-duration-base: 400ms;
+  --c01-duration-slow: 700ms;
+  --c01-duration-ruta: 1200ms;
+}

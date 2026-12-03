@@ -1,4 +1,4 @@
-"""Prepara las web fonts del sitio en app/fonts/.
+"""Prepara las web fonts del sitio en public/fonts/.
 
 - George Sans Geometric SemiBold Italic y Gatyhare Bold: se toman los WOFF2 del kit.
 - Poppins 300-700: se convierten de TTF a WOFF2 con subconjunto latino.
@@ -12,7 +12,7 @@ from pathlib import Path
 from fontTools import subset
 
 SRC = Path(sys.argv[1])
-DEST = Path(__file__).resolve().parent.parent / "app" / "fonts"
+DEST = Path(__file__).resolve().parent.parent / "public" / "fonts"
 DEST.mkdir(parents=True, exist_ok=True)
 
 with zipfile.ZipFile(SRC / "casa01-tipografias.zip") as z:

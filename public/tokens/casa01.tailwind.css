@@ -1,0 +1,86 @@
+/* Casa 01 · Preset Tailwind v4 · v3.0.0
+ * Generado desde lib/tokens.ts. No editar a mano.
+ * Tipografías: George Sans Geometric, Gatyhare y Poppins (cárgalas con @font-face).
+ */
+/* Uso: @import "tailwindcss"; @import "./casa01.tailwind.css"; */
+@theme {
+  --color-verde-profundo: #0E4C4B;
+  --color-crema: #F4F4F4;
+  --color-verde-brote: #AAC655;
+  --color-naranja-senal: #E45C10;
+  --color-amarillo-sol: #FACD4C;
+  --color-blanco: #FFFFFF;
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #EDEFEF;
+  --color-neutral-100: #E4E8E8;
+  --color-neutral-200: #D4DCDC;
+  --color-neutral-300: #B4C5C5;
+  --color-neutral-400: #8DA8A8;
+  --color-neutral-500: #6A8F8F;
+  --color-neutral-600: #457474;
+  --color-neutral-700: #316564;
+  --color-neutral-800: #0E4C4B;
+  --color-neutral-900: #0A3534;
+  --color-success: #AAC655;
+  --color-success-ink: #0E4C4B;
+  --color-success-soft: #EEF4DD;
+  --color-warning: #FACD4C;
+  --color-warning-ink: #0E4C4B;
+  --color-warning-soft: #FEF5DB;
+  --color-error: #B64A0D;
+  --color-error-ink: #B64A0D;
+  --color-error-soft: #FCEBE2;
+  --color-info: #0E4C4B;
+  --color-info-ink: #0E4C4B;
+  --color-info-soft: #E4E8E8;
+  --font-display: "George Sans Geometric", "Poppins", sans-serif;
+  --font-accent: "Gatyhare", "George Sans Geometric", sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --text-display: 7.5rem;
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 600;
+  --text-title: 4rem;
+  --text-title--line-height: 0.98;
+  --text-title--letter-spacing: -0.05em;
+  --text-title--font-weight: 600;
+  --text-highlight: 2.5rem;
+  --text-highlight--line-height: 1.05;
+  --text-highlight--letter-spacing: -0.04em;
+  --text-highlight--font-weight: 600;
+  --text-subtitle: 1.75rem;
+  --text-subtitle--line-height: 1.15;
+  --text-subtitle--letter-spacing: -0.03em;
+  --text-subtitle--font-weight: 600;
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: 0;
+  --text-lead--font-weight: 300;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0.02em;
+  --text-body--font-weight: 400;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.5;
+  --text-small--letter-spacing: 0.02em;
+  --text-small--font-weight: 400;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.25em;
+  --text-eyebrow--font-weight: 600;
+  --text-pill: 0.875rem;
+  --text-pill--line-height: 1.2;
+  --text-pill--letter-spacing: 0.03em;
+  --text-pill--font-weight: 500;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.2em;
+  --text-button--font-weight: 700;
+  --radius-tile: 16px;
+  --radius-card: 24px;
+  --radius-photo: 40px;
+  --radius-pill: 999px;
+  --ease-c01-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ruta: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+}
