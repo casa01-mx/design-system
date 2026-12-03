@@ -1,0 +1,152 @@
+/* Arquetipo */
+.arch {
+  display: flex;
+  height: 64px;
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.explorer,
+.creator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.explorer {
+  background: var(--c01-verde-profundo);
+  color: var(--c01-crema);
+}
+.creator {
+  flex: 1;
+  background: var(--c01-amarillo-sol);
+  color: var(--c01-verde-profundo);
+}
+
+/* Personalidad */
+.traits {
+  display: grid;
+  gap: 26px;
+}
+.trait {
+  display: grid;
+  grid-template-columns: 110px 1fr 110px;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.traitR {
+  text-align: right;
+  color: var(--soft);
+}
+.rail {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.knob {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 999px;
+  border: 4px solid var(--c01-naranja-senal);
+  background: var(--bg);
+}
+
+/* Propuesta de valor */
+.value {
+  display: grid;
+}
+.valueHead,
+.valueRow {
+  display: grid;
+  grid-template-columns: 1fr 96px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.valueHead {
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--c01-verde-brote);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.valueRow {
+  padding-block: clamp(18px, 2vw, 26px);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+}
+.give {
+  color: var(--c01-verde-brote);
+  font-weight: 500;
+}
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 28px;
+}
+.linkLine {
+  position: absolute;
+  left: 0;
+  right: 14px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+  background: var(--c01-verde-brote);
+  transform-origin: left;
+}
+.linkNode {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--c01-verde-brote);
+  color: var(--c01-verde-profundo);
+}
+@media (max-width: 699px) {
+  .valueHead,
+  .valueRow {
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 10px;
+  }
+  .valueHead {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .trait {
+    grid-template-columns: 84px 1fr 84px;
+    font-size: 12px;
+  }
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: background-color var(--c01-duration-fast) var(--c01-ease-out);
+}
+.copy:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
