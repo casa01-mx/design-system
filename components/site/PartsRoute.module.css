@@ -1,0 +1,66 @@
+.route {
+  position: relative;
+  --node: clamp(40px, 3.6vw, 52px);
+}
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--node) / 2 - 2px);
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ruta);
+  transform-origin: left;
+}
+.list {
+  position: relative;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+.stop:first-child .link {
+  align-items: flex-start;
+}
+.stop:last-child .link {
+  align-items: flex-end;
+}
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.node {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 999px;
+  border: 4px solid var(--ruta);
+  background: var(--bg);
+  color: var(--ruta);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition:
+    background-color 0.35s var(--c01-ease-out),
+    color 0.35s var(--c01-ease-out);
+}
+.link[data-current] .node,
+.link:hover .node {
+  background: var(--ruta);
+  color: var(--bg);
+}
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+@media (max-width: 599px) {
+  .label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+}

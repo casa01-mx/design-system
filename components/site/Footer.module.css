@@ -1,0 +1,68 @@
+.footer {
+  position: relative;
+  padding-top: var(--section-y);
+  overflow: hidden;
+}
+.top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  align-items: end;
+}
+.claim {
+  color: var(--c01-crema);
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.cols ul {
+  list-style: none;
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+.cols a {
+  color: var(--muted);
+  transition: color 0.3s var(--c01-ease-out);
+}
+.cols a:hover {
+  color: var(--c01-verde-brote);
+}
+.n {
+  display: inline-block;
+  min-width: 2em;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--c01-verde-brote);
+}
+.mark {
+  margin-top: clamp(64px, 10vw, 140px);
+  padding-inline: clamp(12px, 2vw, 32px);
+  color: var(--c01-verde-brote);
+}
+.markInner {
+  will-change: clip-path;
+}
+.markLogo {
+  width: 100%;
+  height: auto;
+}
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-block: 28px 36px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+@media (max-width: 899px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+}

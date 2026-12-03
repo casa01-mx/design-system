@@ -1,0 +1,30 @@
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--c01-verde-profundo);
+  color: var(--c01-verde-brote);
+  will-change: clip-path;
+}
+.iso {
+  width: clamp(64px, 8vw, 104px);
+  height: auto;
+}
+.intro {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 2vw, 28px);
+}
+.introLogo {
+  width: clamp(220px, 34vw, 520px);
+  height: auto;
+}
+.introTag {
+  font-weight: 500;
+  font-size: clamp(11px, 1vw, 15px);
+  text-transform: uppercase;
+  color: var(--c01-crema);
+  padding-left: 0.45em;
+}

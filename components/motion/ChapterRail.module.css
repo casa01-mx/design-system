@@ -1,0 +1,108 @@
+.rail {
+  --c: var(--c01-verde-profundo);
+  --a: var(--c01-naranja-senal);
+  --b: var(--c01-crema);
+  position: fixed;
+  left: clamp(16px, 1.8vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  color: var(--c);
+  transition:
+    color 0.4s var(--c01-ease-out),
+    opacity 0.5s var(--c01-ease-out),
+    translate 0.5s var(--c01-ease-out);
+}
+.rail[data-away] {
+  opacity: 0;
+  translate: -12px 0;
+  pointer-events: none;
+}
+.rail[data-rail-theme="dark"] {
+  --c: var(--c01-crema);
+  --a: var(--c01-verde-brote);
+  --b: var(--c01-verde-profundo);
+}
+.rail[data-rail-theme="white"] {
+  --b: var(--c01-blanco);
+}
+@media (max-width: 1279px) {
+  .rail {
+    display: none;
+  }
+}
+.track {
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--a);
+  transform-origin: top;
+}
+.list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  position: relative;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+}
+.node {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+  background: var(--b);
+  border: 2px solid color-mix(in srgb, var(--c) 22%, transparent);
+  color: color-mix(in srgb, var(--c) 60%, transparent);
+  transition:
+    border-color 0.3s var(--c01-ease-out),
+    color 0.3s var(--c01-ease-out),
+    transform 0.4s var(--c01-ease-out);
+}
+.item[data-past] .node {
+  border-color: var(--a);
+  color: var(--c);
+}
+.item[data-active] .node {
+  border-color: var(--a);
+  color: var(--a);
+  transform: scale(1.15);
+}
+.label {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--b);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--c01-ease-out),
+    transform 0.4s var(--c01-ease-out);
+}
+.rail:hover .label,
+.rail:focus-within .label {
+  opacity: 1;
+  transform: none;
+}

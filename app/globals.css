@@ -1,0 +1,225 @@
+@import "../styles/tokens.css";
+@import "lenis/dist/lenis.css";
+
+/* ── Tipografías (licencia web de Casa 01) ─────────────────────────────── */
+@font-face {
+  font-family: "George Sans Geometric";
+  src: url("/fonts/George-SemiboldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gatyhare";
+  src: url("/fonts/Gatyhare-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face { font-family: "Poppins"; src: url("/fonts/Poppins-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/Poppins-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/Poppins-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/Poppins-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/Poppins-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ── Escala del sitio (fluida) ─────────────────────────────────────────── */
+:root {
+  --fs-display: clamp(3.75rem, 1.4rem + 9.6vw, 12.5rem);
+  --fs-h1: clamp(3.25rem, 1.6rem + 6.4vw, 9rem);
+  --fs-h2: clamp(2.5rem, 1.55rem + 3.6vw, 5.25rem);
+  --fs-h3: clamp(1.875rem, 1.45rem + 1.5vw, 2.75rem);
+  --fs-h4: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.45vw, 1.4rem);
+  --fs-body: 1rem;
+  --fs-small: 0.8125rem;
+
+  --margin: clamp(20px, 6.6vw, 96px);
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --section-y: clamp(96px, 13vw, 200px);
+  --header-h: 76px;
+}
+
+/* ── Temas por sección: el acento cambia con el fondo (brandbook pág. 25) ─ */
+:root,
+[data-theme="light"] {
+  --bg: var(--c01-crema);
+  --fg: var(--c01-verde-profundo);
+  --accent: var(--c01-naranja-senal);
+  --ruta: var(--c01-naranja-senal);
+  --muted: var(--c01-neutral-700);
+  --soft: var(--c01-neutral-600);
+  --line: rgb(14 76 75 / 0.14);
+  --card: var(--c01-blanco);
+  --card-fg: var(--c01-verde-profundo);
+}
+[data-theme="dark"] {
+  --bg: var(--c01-verde-profundo);
+  --fg: var(--c01-crema);
+  --accent: var(--c01-verde-brote);
+  --ruta: var(--c01-verde-brote);
+  --muted: rgb(244 244 244 / 0.78);
+  --soft: rgb(244 244 244 / 0.62);
+  --line: rgb(244 244 244 / 0.16);
+  --card: rgb(255 255 255 / 0.06);
+  --card-fg: var(--c01-crema);
+}
+[data-theme="white"] {
+  --bg: var(--c01-blanco);
+  --fg: var(--c01-verde-profundo);
+  --accent: var(--c01-naranja-senal);
+  --ruta: var(--c01-naranja-senal);
+  --muted: var(--c01-neutral-700);
+  --soft: var(--c01-neutral-600);
+  --line: rgb(14 76 75 / 0.12);
+  --card: var(--c01-crema);
+  --card-fg: var(--c01-verde-profundo);
+}
+[data-theme] {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--c01-verde-profundo);
+}
+body {
+  font-family: var(--c01-font-text);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+::selection {
+  background: var(--c01-verde-brote);
+  color: var(--c01-verde-profundo);
+}
+:focus-visible {
+  outline: 2px solid var(--c01-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* ── Utilidades ────────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: calc(1440px + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.display {
+  font-family: var(--c01-font-display);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.g {
+  font-family: var(--c01-font-accent);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--c01-font-text);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--accent);
+}
+.lead {
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--soft);
+}
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--c01-verde-brote);
+  color: var(--c01-verde-profundo);
+  font-weight: 600;
+}
+.skip:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,33 @@
+.title {
+  font-family: var(--c01-font-display);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  color: inherit;
+}
+.display { font-size: var(--fs-display); line-height: 0.9; }
+.h1 { font-size: var(--fs-h1); line-height: 0.92; }
+.h2 { font-size: var(--fs-h2); }
+.h3 { font-size: var(--fs-h3); line-height: 1.04; letter-spacing: -0.04em; }
+.h4 { font-size: var(--fs-h4); line-height: 1.1; letter-spacing: -0.03em; }
+
+.line {
+  display: block;
+}
+/* La máscara deja aire para la inclinación de la itálica y los rasgos de Gatyhare. */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0.08em 0.2em 0.02em;
+  margin: -0.06em -0.08em -0.2em -0.02em;
+}
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+.g {
+  display: inline-block;
+  transform-origin: 50% 80%;
+}

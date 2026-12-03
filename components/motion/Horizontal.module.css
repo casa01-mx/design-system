@@ -1,0 +1,29 @@
+.section {
+  position: relative;
+}
+.sticky {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.sticky::-webkit-scrollbar {
+  display: none;
+}
+.track {
+  display: flex;
+  gap: var(--gutter);
+  width: max-content;
+  padding-inline: var(--margin);
+}
+.track > * {
+  scroll-snap-align: center;
+  flex: none;
+}
+.section[data-enabled] .sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
