@@ -1,0 +1,64 @@
+.accordion {
+  border-top: 1px solid var(--line);
+}
+.item {
+  border-bottom: 1px solid var(--line);
+}
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
+  text-align: left;
+  font-family: var(--c01-font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.plus {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 3px solid var(--ruta);
+  transition:
+    transform var(--c01-duration-base) var(--c01-ease-out),
+    background-color var(--c01-duration-fast) var(--c01-ease-out);
+}
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--ruta);
+  translate: -50% -50%;
+  transition: background-color var(--c01-duration-fast) var(--c01-ease-out);
+}
+.plus::after {
+  rotate: 90deg;
+}
+.item[data-open] .plus {
+  transform: rotate(45deg);
+  background: var(--ruta);
+}
+.item[data-open] .plus::before,
+.item[data-open] .plus::after {
+  background: var(--bg);
+}
+.panel {
+  overflow: hidden;
+}
+.content {
+  padding: 0 64px 28px 0;
+  color: var(--muted);
+  line-height: 1.65;
+}

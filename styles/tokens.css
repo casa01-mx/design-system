@@ -77,15 +77,19 @@
   --c01-text-small-leading: 1.5;
   --c01-text-small-tracking: 0.02em;
   --c01-text-small-weight: 400;
-  --c01-text-eyebrow: 13px; /* Antetítulo */
+  --c01-text-eyebrow: 16px; /* Antetítulo */
   --c01-text-eyebrow-leading: 1.2;
   --c01-text-eyebrow-tracking: 0.25em;
   --c01-text-eyebrow-weight: 600;
+  --c01-text-label: 13px; /* Antetítulo de interfaz */
+  --c01-text-label-leading: 1.3;
+  --c01-text-label-tracking: 0.25em;
+  --c01-text-label-weight: 600;
   --c01-text-pill: 14px; /* Píldora */
   --c01-text-pill-leading: 1.2;
   --c01-text-pill-tracking: 0.03em;
   --c01-text-pill-weight: 500;
-  --c01-text-button: 14px; /* Botón */
+  --c01-text-button: 16px; /* Botón */
   --c01-text-button-leading: 1;
   --c01-text-button-tracking: 0.2em;
   --c01-text-button-weight: 700;

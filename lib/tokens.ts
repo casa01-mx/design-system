@@ -202,9 +202,10 @@ export const typeScale: TypeStyle[] = [
   { token: "lead", name: "Entrada", family: "text", weight: 300, size: 22, lineHeight: 1.5, tracking: "0", origen: "propuesta" },
   { token: "body", name: "Apoyo / cuerpo", family: "text", weight: 400, size: 16, social: 28, lineHeight: 1.6, tracking: "0.02em", origen: "brandbook" },
   { token: "small", name: "Nota", family: "text", weight: 400, size: 13, lineHeight: 1.5, tracking: "0.02em", origen: "propuesta" },
-  { token: "eyebrow", name: "Antetítulo", family: "text", weight: 600, size: 13, social: 32, lineHeight: 1.2, tracking: "0.25em", uppercase: true, origen: "brandbook" },
+  { token: "eyebrow", name: "Antetítulo", family: "text", weight: 600, size: 16, social: 32, lineHeight: 1.2, tracking: "0.25em", uppercase: true, origen: "brandbook" },
+  { token: "label", name: "Antetítulo de interfaz", family: "text", weight: 600, size: 13, lineHeight: 1.3, tracking: "0.25em", uppercase: true, origen: "propuesta" },
   { token: "pill", name: "Píldora", family: "text", weight: 500, size: 14, lineHeight: 1.2, tracking: "0.03em", origen: "brandbook" },
-  { token: "button", name: "Botón", family: "text", weight: 700, size: 14, social: 34, lineHeight: 1, tracking: "0.2em", uppercase: true, origen: "brandbook" },
+  { token: "button", name: "Botón", family: "text", weight: 700, size: 16, social: 34, lineHeight: 1, tracking: "0.2em", uppercase: true, origen: "brandbook" },
 ];
 
 /** Espaciado: múltiplos de 8 (brandbook) + 4 y 128/160 para interfaz y secciones (propuesta). */

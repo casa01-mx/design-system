@@ -1,0 +1,120 @@
+.choice {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+}
+.native {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.text {
+  display: grid;
+  gap: 2px;
+  padding-top: 1px;
+}
+.label {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+/* Casilla */
+.box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--c01-neutral-400);
+  background: var(--c01-blanco);
+  color: transparent;
+  transition:
+    background-color var(--c01-duration-instant) var(--c01-ease-out),
+    border-color var(--c01-duration-instant) var(--c01-ease-out),
+    color var(--c01-duration-instant) var(--c01-ease-out);
+}
+.native:checked + .box {
+  background: var(--c01-verde-profundo);
+  border-color: var(--c01-verde-profundo);
+  color: var(--c01-crema);
+}
+
+/* Opción única */
+.radio {
+  flex: none;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid var(--c01-neutral-400);
+  background: var(--c01-blanco);
+  transition: border-color var(--c01-duration-instant) var(--c01-ease-out);
+}
+.radio::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  background: var(--c01-naranja-senal);
+  transform: scale(0);
+  transition: transform var(--c01-duration-fast) var(--c01-ease-out);
+}
+.native:checked + .radio {
+  border-color: var(--c01-verde-profundo);
+}
+.native:checked + .radio::after {
+  transform: scale(1);
+}
+
+/* Interruptor */
+.toggleRow {
+  justify-content: space-between;
+  align-items: center;
+}
+.toggle {
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--c01-neutral-300);
+  transition: background-color var(--c01-duration-fast) var(--c01-ease-out);
+}
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--c01-blanco);
+  transition: transform var(--c01-duration-base) var(--c01-ease-out);
+}
+.native:checked + .toggle {
+  background: var(--c01-verde-brote);
+}
+.native:checked + .toggle .knob {
+  transform: translateX(22px);
+  background: var(--c01-verde-profundo);
+}
+
+.native:focus-visible + .box,
+.native:focus-visible + .radio,
+.native:focus-visible + .toggle {
+  outline: 2px solid var(--c01-focus);
+  outline-offset: 3px;
+}
+.native:disabled + * {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

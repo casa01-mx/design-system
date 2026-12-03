@@ -1,0 +1,21 @@
+.node {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 999px;
+  border-style: solid;
+  border-color: var(--ruta);
+  color: var(--ruta);
+  background: transparent;
+  font-family: var(--c01-font-text);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.sm { width: 32px; height: 32px; border-width: 3px; font-size: 12px; }
+.md { width: 44px; height: 44px; border-width: 4px; font-size: 15px; }
+.lg { width: 60px; height: 60px; border-width: 5px; font-size: 20px; }
+.filled {
+  background: var(--ruta);
+  color: var(--bg);
+}

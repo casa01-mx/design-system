@@ -1,0 +1,28 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(24px, 2.4vw, 36px);
+  border-radius: var(--c01-radius-card);
+  background: var(--card);
+  color: var(--card-fg);
+}
+.node {
+  margin-bottom: 8px;
+}
+.title {
+  font-family: var(--c01-font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.body p + p {
+  margin-top: 10px;
+}
