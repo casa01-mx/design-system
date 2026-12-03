@@ -1,0 +1,42 @@
+.band {
+  display: flex;
+  height: clamp(320px, 56vh, 560px);
+  border-radius: var(--c01-radius-photo);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.block {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(14px, 1.6vw, 28px);
+  overflow: hidden;
+}
+.meta {
+  display: grid;
+  gap: 4px;
+  white-space: nowrap;
+}
+.name {
+  font-family: var(--c01-font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.hex {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+.share {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}

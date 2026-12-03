@@ -1,31 +1,62 @@
-import { PartHero } from "@/components/site/PartHero";
+import { HomeHero } from "@/components/sections/home/HomeHero";
+import { EnRuta } from "@/components/sections/home/EnRuta";
+import { PaletteBand } from "@/components/sections/home/PaletteBand";
+import { PartsIndex } from "@/components/sections/home/PartsIndex";
 import { Chapter } from "@/components/site/Chapter";
 import { Title } from "@/components/motion/Title";
-import { Ruta } from "@/components/motion/Ruta";
-import { ChapterRail } from "@/components/motion/ChapterRail";
-import { chapters } from "@/lib/site";
+import { ScrollWords } from "@/components/motion/ScrollWords";
+import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/Button";
+import styles from "./home.module.css";
 
 export default function Home() {
   return (
     <>
-      <ChapterRail chapters={chapters.estrategia.slice(0, 3)} />
-      <PartHero index={0} />
-      <Chapter id="por-que" n="01" label="Por qué existe Casa 01">
-        <Title text={"Acortamos\nla distancia\nhacia tu ho[g]ar."} />
-        <div style={{ height: 600 }} />
+      <HomeHero />
+
+      <Chapter id="manifiesto" label="Manifiesto">
+        <Title as="h2" size="h2" text={"Casa 01 es para quienes ya\nse ima[g]inan en su hogar."} className={styles.manifestoTitle} />
+        <div className={styles.manifesto}>
+          <ScrollWords
+            className={styles.words}
+            text="En la mesa donde desayunan los domingos, en la recámara que pintarán a su gusto, en la colonia donde sus hijos crecerán con los mismos amigos de siempre. Son personas que han trabajado por su lugar en la ciudad y están listas para que ese lugar sea suyo."
+          />
+          <ScrollWords
+            className={styles.words}
+            text="Casa 01 hace que ese momento llegue antes. Abre un camino propio: se mudan desde el primer día y cada mes construyen el patrimonio, el historial y la tranquilidad de saber que lo que pagan es su propia vivienda."
+          />
+          <Reveal className={styles.sign}>
+            <span className={styles.signLine} aria-hidden />
+            <p>Casa 01, tu nueva dirección.</p>
+          </Reveal>
+        </div>
       </Chapter>
-      <Chapter id="a-quien" n="02" label="A quién le hablamos" theme="dark">
-        <Ruta
-          d="M60 560 C40 400 300 470 430 330 S 640 110 840 130"
-          viewBox="0 0 900 640"
-          stroke={11}
-          nodes={[{ at: 0, label: "1" }, { at: 0.5, label: "2" }, { at: 1, arrow: true }]}
-          style={{ color: "var(--ruta)", width: "min(100%, 720px)" }}
-        />
+
+      <EnRuta />
+
+      <Chapter id="paleta" label="Color">
+        <div className={styles.split}>
+          <Title as="h2" size="h2" text="Una paleta que se [s]epara de la competencia." />
+          <Reveal delay={0.2}>
+            <p className="lead muted">
+              Verde Profundo domina; Crema da calma y espacio. Verde Brote marca el avance, Naranja Señal la acción y
+              Amarillo Sol es la luz del primer día.
+            </p>
+          </Reveal>
+        </div>
+        <Reveal className={styles.band}>
+          <PaletteBand />
+        </Reveal>
+        <Reveal className={styles.more}>
+          <Button href="/identidad/#color" variant="contorno" icon="flecha-derecha">
+            Ver el sistema de color
+          </Button>
+        </Reveal>
       </Chapter>
-      <Chapter id="propuesta" n="03" label="Propuesta de valor">
-        <Title text={"Te mudas hoy\ny lle[g]as al banco listo."} />
-        <div style={{ height: 800 }} />
+
+      <Chapter id="partes" label="El manual" theme="white">
+        <Title as="h2" size="h2" text="Tu ruta por la ma[r]ca." className={styles.partsTitle} />
+        <PartsIndex />
       </Chapter>
     </>
   );

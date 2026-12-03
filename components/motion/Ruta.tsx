@@ -8,6 +8,8 @@ export interface RutaNode {
   at: number;
   label?: string;
   arrow?: boolean;
+  /** Texto bajo el nodo (en mayúsculas, como los nombres de estación). */
+  caption?: string;
 }
 
 interface RutaProps {
@@ -64,9 +66,9 @@ export function Ruta({ d, viewBox, nodes = [], stroke = 4, className, progress, 
 }
 
 function Node({
-  x, y, r, stroke, at, label, arrow, progress,
+  x, y, r, stroke, at, label, arrow, caption, progress,
 }: RutaNode & { x: number; y: number; r: number; stroke: number; progress: MotionValue<number> }) {
-  const s = useTransform(progress, [Math.max(0, at - 0.05), at], [0, 1], { clamp: true });
+  const s = useTransform(progress, [Math.max(0, at - 0.05), Math.max(at, 0.02)], [0, 1], { clamp: true });
   const scale = useTransform(s, [0, 1], [0.2, 1]);
   return (
     <motion.g style={{ opacity: s, scale, transformBox: "fill-box", transformOrigin: "center" }}>
@@ -84,6 +86,21 @@ function Node({
           letterSpacing="0"
         >
           {label}
+        </text>
+      )}
+      {caption && (
+        <text
+          x={x}
+          y={y + r * 2.5}
+          textAnchor="middle"
+          fill="currentColor"
+          fontFamily="Poppins, sans-serif"
+          fontWeight={600}
+          fontSize={r * 0.62}
+          letterSpacing="0.25em"
+          data-caption
+        >
+          {caption.toUpperCase()}
         </text>
       )}
       {arrow && (

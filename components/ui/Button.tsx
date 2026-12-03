@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { Icon } from "@/components/brand/Icon";
+import { TLink } from "@/components/motion/TLink";
 import type { IconName } from "@/components/brand/icons";
 import styles from "./Button.module.css";
 
@@ -38,6 +39,14 @@ export function Button(props: AsButton | AsLink) {
     </>
   );
   if ("href" in rest && rest.href) {
+    const { href, download, target, ...a } = rest as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+    if (href.startsWith("/") && !download && !target) {
+      return (
+        <TLink href={href} className={cls} {...a}>
+          {inner}
+        </TLink>
+      );
+    }
     return (
       <a className={cls} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
         {inner}
