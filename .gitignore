@@ -1,3 +1,16 @@
+# Dependencias y builds
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Sistema y herramientas
 .DS_Store
 .vercel
-node_modules/
+
+# Material de trabajo (no se versiona; lo necesario se copia a public/ y app/fonts/)
+Gotham/
+new-design-system/
+new-brand/
+casa01-iconos.html
