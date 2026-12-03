@@ -71,7 +71,7 @@ npm test           # contraste y simulador
 npm run build      # genera tokens y exporta el sitio a out/
 ```
 
-Requiere Node 24.
+Requiere Node 22.18 o superior (los scripts importan `lib/tokens.ts` directamente).
 
 ## Editar
 
@@ -94,7 +94,8 @@ solo. Para publicar:
 vercel --prod --scope toperty
 ```
 
-Vercel compila el sitio en remoto (`npm run build`). Conectar el repo requeriría
+Vercel compila el sitio en remoto (`npm run build`) y publica la carpeta `out/` como
+sitio estático; la configuración está en `vercel.json`. Conectar el repo requeriría
 instalar la app de Vercel en la organización `casa01-mx` y darle acceso al team de
 Toperty; conviene esperar a que exista el team de Casa 01.
 

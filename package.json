@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs",
+    "tokens": "node --experimental-strip-types --no-warnings scripts/build-tokens.mjs",
     "dev": "npm run tokens && next dev",
     "build": "npm run tokens && next build",
-    "test": "node --test \"tests/*.test.mjs\"",
+    "test": "node --experimental-strip-types --no-warnings --test \"tests/*.test.mjs\"",
     "assets": "bash scripts/build-assets.sh"
   },
   "dependencies": {
@@ -24,6 +24,6 @@
     "typescript": "^7.0.2"
   },
   "engines": {
-    "node": "24.x"
+    "node": "22.x"
   }
 }
