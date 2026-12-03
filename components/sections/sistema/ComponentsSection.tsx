@@ -84,7 +84,7 @@ export function ComponentsSection() {
       success: ["Documentos recibidos", "Evaluamos tu caso y te escribimos en menos de 24 horas hábiles."],
       warning: ["Te falta un comprobante", "Sube tu comprobante de ingresos del último mes."],
       error: ["No pudimos subir el archivo", "Intenta de nuevo con un PDF o JPG de hasta 10 MB."],
-      info: ["Ya tienes asesor asignado", "Te acompaña hasta tu hipoteca. Escríbele por WhatsApp."],
+      info: ["Te escribimos por WhatsApp", "Ahí resolvemos tus dudas y te avisamos cada paso hasta tu hipoteca."],
     };
     const id = Date.now();
     setToasts((t) => [...t.slice(-2), { id, tone, title: msgs[tone][0], message: msgs[tone][1] }]);
@@ -259,7 +259,7 @@ export function ComponentsSection() {
       <Modal
         open={modal}
         onClose={() => setModal(false)}
-        title="Agenda tu llamada"
+        title="Recibe tu resultado por WhatsApp"
         footer={
           <>
             <Button variant="profundo" onClick={() => setModal(false)}>
@@ -271,7 +271,7 @@ export function ComponentsSection() {
           </>
         }
       >
-        <p>Un asesor de Casa 01 te llama para revisar tu caso y decirte qué camino te conviene. Dura unos 20 minutos.</p>
+        <p>Te escribimos al celular que registraste con el resultado de tu evaluación y el camino que te conviene. Puedes responder ahí mismo.</p>
       </Modal>
     </Chapter>
   );

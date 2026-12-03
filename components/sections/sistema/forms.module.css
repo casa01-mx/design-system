@@ -1,0 +1,145 @@
+.rules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px var(--gutter);
+  margin: clamp(48px, 6vw, 88px) 0;
+}
+.rule {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding-top: 18px;
+  border-top: 3px solid var(--ruta);
+}
+.ruleN {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.rule strong {
+  font-family: var(--c01-font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.copyBlock {
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+.copyTable {
+  border-top: 1px solid var(--line);
+}
+.copyRow {
+  display: grid;
+  grid-template-columns: 180px 1fr 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.copyRow[data-head] {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.yes,
+.no {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.yes svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--c01-verde-profundo);
+}
+.no {
+  color: var(--soft);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--c01-error) 60%, transparent);
+}
+.no svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--c01-error);
+}
+.docsWrap {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+.list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.list li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 3px solid var(--ruta);
+}
+.docs {
+  display: grid;
+  gap: 24px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--c01-radius-card);
+  background: var(--c01-crema);
+}
+.docsHead {
+  display: grid;
+  gap: 6px;
+}
+.docsTitle {
+  font-family: var(--c01-font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.9rem;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+.docsHelp {
+  font-size: 15px;
+  color: var(--c01-neutral-700);
+}
+.a11y {
+  max-width: 860px;
+}
+@media (max-width: 899px) {
+  .rules {
+    grid-template-columns: 1fr 1fr;
+  }
+  .docsWrap {
+    grid-template-columns: 1fr;
+  }
+  .copyRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .copyRow[data-head] {
+    display: none;
+  }
+}
+@media (max-width: 599px) {
+  .rules {
+    grid-template-columns: 1fr;
+  }
+}

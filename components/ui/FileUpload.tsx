@@ -45,6 +45,8 @@ export function FileUpload({
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
+  // Estado de la revisión en línea de cada archivo (en producto la hace el CRM; aquí se simula).
+  const [revision, setRevision] = useState<Record<string, "revisando" | "listo">>({});
 
   const add = (list: FileList | null) => {
     if (!list?.length) return;
@@ -62,6 +64,11 @@ export function FileUpload({
     setLocalError(null);
     const next = files.map((f) => ({ name: f.name, size: f.size }));
     onChange(multiple ? [...value, ...next] : next.slice(0, 1));
+    setRevision((r) => ({ ...r, ...Object.fromEntries(next.map((f) => [f.name, "revisando" as const])) }));
+    setTimeout(
+      () => setRevision((r) => ({ ...r, ...Object.fromEntries(next.map((f) => [f.name, "listo" as const])) })),
+      1400,
+    );
   };
 
   const shown = localError ?? error;
@@ -132,9 +139,15 @@ export function FileUpload({
             </span>
             <span className={styles.fileName}>{f.name}</span>
             <span className={styles.fileSize}>{fmt(f.size)}</span>
-            <span className={styles.ok}>
-              <Icon name="check" size={14} stroke={2.5} /> Listo
-            </span>
+            {revision[f.name] === "revisando" ? (
+              <span className={styles.checking} role="status">
+                <span className={styles.spinner} aria-hidden /> Revisando el documento…
+              </span>
+            ) : (
+              <span className={styles.ok}>
+                <Icon name="check" size={14} stroke={2.5} /> Documento válido
+              </span>
+            )}
             <button
               type="button"
               className={styles.remove}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ChapterRail } from "@/components/motion/ChapterRail";
 import { ComponentsSection } from "@/components/sections/sistema/ComponentsSection";
+import { FormsSection } from "@/components/sections/sistema/FormsSection";
 import { IconsSection, MotionSection } from "@/components/sections/sistema/IconsMotion";
 import { ProductSection } from "@/components/sections/sistema/ProductSection";
 import { PrincipiosSection, TokensSection } from "@/components/sections/sistema/TokensSection";
@@ -18,6 +19,7 @@ export default function Sistema() {
       <PrincipiosSection />
       <TokensSection />
       <ComponentsSection />
+      <FormsSection />
       <IconsSection />
       <MotionSection />
       <ProductSection />

@@ -39,7 +39,7 @@ export function IconsSection() {
   };
 
   return (
-    <Chapter id="iconografia" n="S4" label="Iconografía" theme="white">
+    <Chapter id="iconografia" n="S5" label="Iconografía" theme="white">
       <div className={s.intro}>
         <Title as="h2" size="h2" text="Trazo [r]edondo, como la ruta." />
         <Reveal>
@@ -141,7 +141,7 @@ export function MotionSection() {
   const [run, setRun] = useState(0);
   const [titleKey, setTitleKey] = useState(0);
   return (
-    <Chapter id="movimiento" n="S5" label="Movimiento" theme="dark">
+    <Chapter id="movimiento" n="S6" label="Movimiento" theme="dark">
       <div className={s.intro}>
         <Title as="h2" size="h2" text="Todo avanza, na[d]a rebota." />
         <Reveal>

@@ -73,9 +73,10 @@ export const chapters: Record<"estrategia" | "identidad" | "sistema" | "recursos
     { id: "principios", n: "S1", label: "Principios" },
     { id: "tokens", n: "S2", label: "Tokens" },
     { id: "componentes", n: "S3", label: "Componentes" },
-    { id: "iconografia", n: "S4", label: "Iconografía" },
-    { id: "movimiento", n: "S5", label: "Movimiento" },
-    { id: "en-producto", n: "S6", label: "En producto" },
+    { id: "formularios", n: "S4", label: "Formularios" },
+    { id: "iconografia", n: "S5", label: "Iconografía" },
+    { id: "movimiento", n: "S6", label: "Movimiento" },
+    { id: "en-producto", n: "S7", label: "En producto" },
   ],
   recursos: [
     { id: "kit", n: "18", label: "Kit de descargas" },

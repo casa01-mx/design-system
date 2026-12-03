@@ -116,7 +116,7 @@ function Simulador() {
 
 export function ProductSection() {
   return (
-    <Chapter id="en-producto" n="S6" label="En producto">
+    <Chapter id="en-producto" n="S7" label="En producto">
       <div className={s.intro}>
         <Title as="h2" size="h2" text="Así se ve cuando lle[g]a a producto." />
         <Reveal>
@@ -189,7 +189,7 @@ export function ProductSection() {
               </p>
             </div>
             <Button variant="contorno" size="sm" icon="whatsapp">
-              Hablar con mi asesor
+              Escríbenos por WhatsApp
             </Button>
           </div>
           <Stepper steps={ESTACIONES.map((e) => e.title)} current={2} label="Mi ruta Casa 01" />
