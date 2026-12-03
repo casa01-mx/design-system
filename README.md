@@ -1,98 +1,112 @@
-# CASA 01 · Sistema de diseño
+# Casa 01 · Manual de marca y sistema de diseño
 
-Manual de marca y sistema de diseño de CASA 01: fundamentos visuales, componentes,
-tokens y una aplicación completa en producto.
+Estrategia, identidad visual, sistema de diseño y recursos de la nueva marca de Casa 01.
 
 **→ https://casa01-design-system.vercel.app**
 
-> **Estado: v2.0 — propuesta.** Rebrand más playful de la v1: mismo logotipo, nueva
-> actitud, pensada para una startup que quiere cambiar cómo México y Latinoamérica
-> llegan a su primera vivienda. Hasta que se apruebe, los valores pueden cambiar; no
-> se recomienda consumir los tokens en producción todavía.
+> **Estado: v3.0.** Nueva identidad completa (logo, color, tipografía y concepto «En ruta»),
+> basada en el *Brandbook Casa 01 v1.0* del 3 de diciembre de 2026. Lo que el brandbook no
+> define (neutros, estados, componentes de producto, iconografía y movimiento) está
+> marcado como **Propuesta** en el sitio y queda pendiente de aprobación.
 
-El sitio está en `noindex` y no se enlaza desde ningún lado: solo llega quien tenga
-el enlace. Hoy vive en el team de Vercel de Toperty de forma temporal, hasta que
-exista el team de CASA 01.
+El sitio está en `noindex` y no se enlaza desde ningún lado: solo llega quien tenga el
+enlace. Hoy vive en el team de Vercel de Toperty de forma temporal, hasta que exista el
+team de Casa 01.
 
 ## Contenido
 
-| Sección | Qué define |
+| Parte | Qué define |
 |---|---|
-| Manifiesto | Por qué existe CASA 01 y cómo habla |
-| Logotipo | Qué se mantiene de la v1 y sobre qué fondos va cada versión |
-| Color | Barro y Tinta como base; Cielo, Jacaranda, Nopal y Sol como acentos |
-| Tipografía | Bricolage Grotesque (display), Instrument Serif (acento), Geist (UI) |
-| Trazos | Recursos gráficos en trazo tinta de 1.5 px o color plano |
-| Imagen | Ilustración (el sueño) y fotografía (la prueba) |
-| Componentes | Botones, campos, tarjetas, stickers |
-| Aplicaciones | Landing de casa01.mx con simulador y solicitud interactivos |
-| Para el equipo de producto | Variables CSS `--c01-*` listas para copiar |
+| Portada | Logo, manifiesto, concepto «En ruta», paleta y acceso a las cuatro partes |
+| I · Estrategia | Por qué existe, cómo funciona, público y buyer personas, propuesta de valor, arquetipo, manifiesto, voz y tono, lenguaje y datos vigentes |
+| II · Identidad visual | Logo y sus usos, isotipo, color, tipografía y letra intervenida, la ruta, fotografía, formatos, aplicaciones y lo que no hacemos |
+| III · Sistema de diseño | Principios, tokens, componentes vivos, iconografía, movimiento y un ejemplo en producto con simulador |
+| IV · Recursos | Kit de descargas y tokens en CSS, Tailwind v4 y JSON |
 
 ## Marca en corto
 
 | | |
 |---|---|
-| **Papel** (fondo) | `#F6F0E6` |
-| **Tinta** (texto / base) | `#182631` |
-| **Barro** (acento / CTA) | `#E4661F` |
-| **Naranja logotipo** (solo logo) | `#C16017` |
-| **Display** | Bricolage Grotesque |
-| **Acento** | Instrument Serif (itálica, 1–4 palabras) |
-| **UI** | Geist |
+| **Verde Profundo** (principal, 55 %) | `#0E4C4B` |
+| **Crema** (fondo claro, 30 %) | `#F4F4F4` |
+| **Verde Brote** (avance, 8 %) | `#AAC655` |
+| **Naranja Señal** (acción, 5 %) | `#E45C10` |
+| **Amarillo Sol** (acento puntual) | `#FACD4C` |
+| **Títulos** | George Sans Geometric SemiBold Italic |
+| **Letra intervenida** | Gatyhare Bold, una sola letra por título |
+| **Texto** | Poppins |
 
-La paleta completa y los tokens de forma están, como variables CSS, en la última
-sección del sitio.
+## Stack
+
+Next.js 16 (App Router, export estático) · React 19 · Motion (animaciones) · Lenis
+(scroll suave) · CSS Modules. Es el mismo stack de toperty.co.
 
 ## Estructura del repo
 
 ```
-index.html      Sitio publicado. HTML autocontenido exportado del canvas de diseño.
-brand/          Manual de identidad corporativa de la v1 (PDF de IGS).
-vercel.json     Configuración del despliegue estático.
-.vercelignore   Lista blanca: al deploy solo suben index.html y vercel.json.
-build.py        Generador de la v1. No usar: sobrescribe index.html con la v1.
-source/         Canvas de la v1 que usa build.py.
+app/                 Páginas: portada, estrategia, identidad, sistema, recursos y 404
+components/brand/    Logo, isotipo, arco e íconos (SVG inline con currentColor)
+components/motion/   Transición de página, títulos, ruta, revelados, índice lateral
+components/ui/       Componentes del sistema (botón, campos, tabs, modal, avisos…)
+components/sections/ Contenido de cada página
+lib/tokens.ts        Fuente única de los tokens
+lib/simulador.ts     Lógica del ejemplo en producto (solo datos vigentes del brandbook)
+scripts/             Generadores: tokens, activos del kit, web fonts y trazos del logo
+public/kit/          Descargas (ZIP por categoría, ZIP completo y PDF del brandbook)
+public/tokens/       Tokens generados: casa01.css, casa01.tailwind.css, tokens.json
+public/fonts/        Web fonts (WOFF2)
+tests/               Contraste WCAG de cada pareja documentada y lógica del simulador
+docs/                Spec y plan de esta versión
 ```
 
-La v1 (Montserrat + Faustina) sigue en el historial de git, en el commit `6144628`.
+No se versionan `new-brand/`, `Gotham/`, `new-design-system/` ni `casa01-iconos.html`:
+son material de trabajo local.
 
 ## Ver en local
 
 ```bash
-python3 -m http.server 8787
-# abrir http://localhost:8787
+npm ci
+npm run dev        # http://localhost:3000
+npm test           # contraste y simulador
+npm run build      # genera tokens y exporta el sitio a out/
 ```
 
-También funciona abriendo `index.html` directo en el navegador. No hay
-`npm install` ni build: tipografías, imágenes y scripts van embebidos en el HTML y
-se desempacan en el navegador al cargar.
+Requiere Node 24.
 
 ## Editar
 
-`index.html` es un bundle exportado, no se edita a mano. Los cambios se hacen en el
-canvas de diseño; después se exporta de nuevo como HTML autocontenido y se
-reemplaza `index.html` con ese archivo tal cual.
+- **Tokens:** se cambian en `lib/tokens.ts`. `npm run build` regenera `styles/tokens.css`
+  y `public/tokens/*`. Si una pareja de color deja de cumplir su nivel WCAG, `npm test`
+  falla.
+- **Activos del kit:** con la carpeta del brandbook en `new-brand/`, `npm run assets`
+  copia las descargas a `public/` y regenera el ZIP completo (sin tipografías y con los
+  tokens).
+- **Títulos:** el componente `Title` marca la letra en Gatyhare entre corchetes:
+  `"Vive hoy en tu ho[g]ar."`. Una sola por título, de trazo redondo y nunca en
+  artículos ni preposiciones.
 
 ## Publicar cambios
 
-El proyecto de Vercel **no está conectado a GitHub**, así que un `git push` no
-despliega solo. Para publicar:
+El proyecto de Vercel **no está conectado a GitHub**, así que un `git push` no despliega
+solo. Para publicar:
 
 ```bash
 vercel --prod --scope toperty
 ```
 
-Conectar el repo requeriría instalar la app de Vercel en la organización
-`casa01-mx` y darle acceso al team de Toperty. Conviene esperar a que exista el
-team de CASA 01 en Vercel y conectarlo ahí.
+Vercel compila el sitio en remoto (`npm run build`). Conectar el repo requeriría
+instalar la app de Vercel en la organización `casa01-mx` y darle acceso al team de
+Toperty; conviene esperar a que exista el team de Casa 01.
 
 ## Pendientes conocidos
 
-- **Aprobación del equipo de CASA 01** sobre la propuesta v2.
-- **Extraer los tokens a un paquete consumible** (`tokens.css` / preset de Tailwind v4)
-  para que los repos de producto — sitio web, simulador, formularios — lo importen en
-  lugar de copiar valores a mano. Hoy las variables `--c01-*` viven dentro de esta
-  página.
-- **Licencias tipográficas:** Bricolage Grotesque, Instrument Serif y Geist son de
-  Google Fonts (SIL Open Font License), sin restricción para uso comercial ni
-  self-hosting. Gotham se retira de la comunicación digital.
+- **Aprobación de las propuestas** del sistema: neutros, estados (incluido el naranja de
+  error `#B64A0D`), componentes de producto, íconos nuevos y movimiento.
+- **Fotografía:** el kit trae solo piezas compuestas (con texto y logo). Hace falta un
+  banco de fotos limpias para producto y campañas.
+- **Tipografías:** la licencia web de George Sans Geometric y Gatyhare está confirmada.
+  Los archivos no se ofrecen como descarga; si se quiere distribuir a proveedores,
+  confirmar la licencia de redistribución.
+- **Botones naranja en web:** Crema sobre Naranja Señal da 3.3:1 (solo AA para texto
+  grande). Usar tamaño grande o preferir Verde Profundo para la acción principal.
+- **Historial:** la v2 (Barro y Tinta) está en el commit `78c2582`; la v1, en `6144628`.

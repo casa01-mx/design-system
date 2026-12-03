@@ -1,6 +1,11 @@
-# Lista blanca: al deploy solo sube el sitio (index.html) y su configuración.
-# El material fuente, de marca, las fuentes con licencia y los archivos de
-# trabajo viven en el repo o en local, no en la URL pública.
-/*
-!index.html
-!vercel.json
+# Material de trabajo local: no se sube al build de Vercel.
+new-brand/
+Gotham/
+new-design-system/
+casa01-iconos.html
+docs/
+tests/
+node_modules/
+.next/
+out/
+.DS_Store
