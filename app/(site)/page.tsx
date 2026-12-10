@@ -39,8 +39,8 @@ export default function Home() {
           <Title as="h2" size="h2" text="Una paleta que se [s]epara de la competencia." />
           <Reveal delay={0.2}>
             <p className="lead muted">
-              Verde Profundo domina; Crema da calma y espacio. Verde Brote marca el avance, Naranja Señal la acción y
-              Amarillo Sol es la luz del primer día.
+              Verde Profundo domina; Crema da calma y espacio. Verde Brote marca el avance, Naranja Señal señala lo
+              importante y Amarillo Sol, la luz del primer día, lleva a la acción.
             </p>
           </Reveal>
         </div>

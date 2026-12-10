@@ -12,7 +12,7 @@ export function Origin({ o }: { o: "brandbook" | "propuesta" }) {
 
 const PRINCIPIOS = [
   { t: "Ruta antes que adorno", d: "Cada pantalla responde dónde estás, qué sigue y cuánto falta. Si un elemento no ayuda a avanzar, sobra." },
-  { t: "Plano y honesto", d: "Sin sombras ni degradados. La jerarquía sale del color, la tipografía y el espacio." },
+  { t: "Plano y honesto", d: "Sin sombras ni degradados en la interfaz. La jerarquía sale del color, la tipografía y el espacio. Única excepción: una sombra de texto suave sobre fotografía, solo si el texto lo necesita." },
   { t: "Una sola letra", d: "El gesto de marca —la letra en Gatyhare— se usa una vez por título. Su escasez es lo que lo hace memorable." },
   { t: "Accesible por defecto", d: "Contraste AA como mínimo, el color nunca va solo y todo el movimiento respeta la preferencia de movimiento reducido." },
 ];
@@ -229,8 +229,8 @@ export function TokensSection() {
         </div>
         <Notice
           tone="warning"
-          title="Naranja Señal con texto Crema: 3.3:1"
-          message="Cumple solo para texto grande. En botones web naranja, usa tamaño lg (16 px Bold) o prefiere Verde Profundo para la acción principal."
+          title="Naranja Señal con texto claro: 3.3–3.6:1"
+          message="Cumple solo para texto grande. Por eso la acción va en Amarillo Sol (6.4:1 con Verde Profundo) y los chips con texto chico van sobre el naranja de interacción (#C04D0D, 4.9:1 con blanco)."
         />
       </div>
     </Chapter>

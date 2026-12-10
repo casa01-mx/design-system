@@ -161,7 +161,7 @@ export function TypeSection() {
               <br />p<span className="g">r</span>opio.
             </p>
             <p className={s.hierSupport}>Entrega inmediata · CDMX</p>
-            <Button variant="brote" size="sm">
+            <Button variant="amarillo" size="sm">
               Conoce más
             </Button>
           </Reveal>
@@ -170,7 +170,7 @@ export function TypeSection() {
             <Reveal>
               <ol className={s.order}>
                 <li><span>1</span> Píldora · Poppins Medium</li>
-                <li><span>2</span> Antetítulo · Poppins SemiBold, +250</li>
+                <li><span>2</span> Antetítulo · Poppins SemiBold, +200</li>
                 <li><span>3</span> Título · George + una letra en Gatyhare</li>
                 <li><span>4</span> Apoyo o botón · Poppins Regular, +50 / Bold, +200</li>
               </ol>

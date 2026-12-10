@@ -14,7 +14,8 @@
 .sm { height: 28px; padding: 0 12px; font-size: 12px; gap: 6px; }
 
 .brote { background: var(--c01-verde-brote); color: var(--c01-verde-profundo); }
-.naranja { background: var(--c01-naranja-senal); color: var(--c01-crema); }
+/* Chip de valor (v3.1): naranja de interacción con texto blanco para llegar a AA con texto chico. */
+.naranja { background: var(--c01-naranja-senal-hover); color: var(--c01-blanco); font-weight: 600; }
 .amarillo { background: var(--c01-amarillo-sol); color: var(--c01-verde-profundo); }
 .profundo { background: var(--c01-verde-profundo); color: var(--c01-crema); }
 .contorno { border-color: currentColor; color: var(--fg); }

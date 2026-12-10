@@ -95,3 +95,10 @@
     display: none;
   }
 }
+
+/* Pantallas angostas: menos tracking y relleno para que ningún texto se corte (v3.1). */
+@media (max-width: 399px) {
+  .lg { padding: 0 22px; font-size: 13px; letter-spacing: 0.13em; gap: 10px; }
+  .md { padding: 0 20px; font-size: 12px; letter-spacing: 0.13em; }
+  .label { padding-left: 0.13em; }
+}

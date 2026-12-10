@@ -103,7 +103,7 @@ export default function Recursos() {
           <Title as="h2" size="h2" text="Cada elemento por se[p]arado, o todo junto." />
           <Reveal className={s.all}>
             <p className="muted">Incluye todos los archivos, el PDF del brandbook y los tokens del sistema.</p>
-            <Button href="/kit/casa01-brandbook-kit-completo.zip" download variant="profundo" size="lg" icon="descarga">
+            <Button href="/kit/casa01-brandbook-kit-completo.zip" download variant="amarillo" size="lg" icon="descarga">
               Descargar todo
             </Button>
             <span className="small">ZIP · {size("kit/casa01-brandbook-kit-completo.zip")}</span>

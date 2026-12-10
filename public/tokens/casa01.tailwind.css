@@ -1,4 +1,4 @@
-/* Casa 01 · Preset Tailwind v4 · v3.0.0
+/* Casa 01 · Preset Tailwind v4 · v3.1.0
  * Generado desde lib/tokens.ts. No editar a mano.
  * Tipografías: George Sans Geometric, Gatyhare y Poppins (cárgalas con @font-face).
  */
@@ -66,7 +66,7 @@
   --text-small--font-weight: 400;
   --text-eyebrow: 1rem;
   --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.25em;
+  --text-eyebrow--letter-spacing: 0.2em;
   --text-eyebrow--font-weight: 600;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.3;
