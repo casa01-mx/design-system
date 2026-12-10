@@ -1,8 +1,8 @@
 .header {
   --c: var(--c01-verde-profundo);
   --a: var(--c01-naranja-senal);
-  --cta-bg: var(--c01-verde-profundo);
-  --cta-fg: var(--c01-crema);
+  --cta-bg: var(--c01-amarillo-sol);
+  --cta-fg: var(--c01-verde-profundo);
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 60;
@@ -13,7 +13,7 @@
 .header[data-header-theme="dark"] {
   --c: var(--c01-crema);
   --a: var(--c01-verde-brote);
-  --cta-bg: var(--c01-verde-brote);
+  --cta-bg: var(--c01-amarillo-sol);
   --cta-fg: var(--c01-verde-profundo);
 }
 .inner {

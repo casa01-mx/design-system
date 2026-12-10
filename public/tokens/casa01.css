@@ -1,4 +1,4 @@
-/* Casa 01 · Tokens CSS · v3.0.0
+/* Casa 01 · Tokens CSS · v3.1.0
  * Generado desde lib/tokens.ts. No editar a mano.
  * Tipografías: George Sans Geometric, Gatyhare y Poppins (cárgalas con @font-face).
  */
@@ -41,7 +41,7 @@
   /* Interacción · propuesta */
   --c01-verde-profundo-hover: #0B3E3E;
   --c01-verde-brote-hover: #99B24C;
-  --c01-naranja-senal-hover: #C9510E;
+  --c01-naranja-senal-hover: #C04D0D;
   --c01-amarillo-sol-hover: #E6BD46;
   --c01-focus: #E45C10;
 
@@ -79,7 +79,7 @@
   --c01-text-small-weight: 400;
   --c01-text-eyebrow: 16px; /* Antetítulo */
   --c01-text-eyebrow-leading: 1.2;
-  --c01-text-eyebrow-tracking: 0.25em;
+  --c01-text-eyebrow-tracking: 0.2em;
   --c01-text-eyebrow-weight: 600;
   --c01-text-label: 13px; /* Antetítulo de interfaz */
   --c01-text-label-leading: 1.3;

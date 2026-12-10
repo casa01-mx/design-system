@@ -5,6 +5,9 @@
  *
  * `origen: "brandbook"` = definido en el manual de marca v1.0.
  * `origen: "propuesta"` = extensión del sistema de diseño, pendiente de aprobación.
+ *
+ * v3.1 (10 dic 2026): con la landing aprobada por la gerencia, la acción pasa a Amarillo Sol
+ * y Naranja Señal queda como señal (antetítulos, chips y la ruta sobre claro).
  */
 import type { Level } from "./contrast.ts";
 
@@ -54,7 +57,7 @@ export const palette: BrandColor[] = [
     hex: "#E45C10",
     rgb: [228, 92, 16],
     cmyk: [0, 73, 100, 6],
-    role: "Acción: puntos clave y llamados a la acción.",
+    role: "Señal: antetítulos, chips de valor, cifras y la ruta sobre fondo claro.",
     share: 5,
   },
   {
@@ -63,7 +66,7 @@ export const palette: BrandColor[] = [
     hex: "#FACD4C",
     rgb: [250, 205, 76],
     cmyk: [6, 20, 80, 0],
-    role: "Acento cálido puntual: la luz del primer día.",
+    role: "Acción: los botones de llamado a la acción, sobre cualquier fondo. Sobre Verde Profundo también resalta cifras y nodos.",
     share: 2,
   },
 ];
@@ -135,7 +138,7 @@ export const states: Record<"success" | "warning" | "error" | "info", StateColor
 export const interaction = {
   "verde-profundo-hover": "#0B3E3E",
   "verde-brote-hover": "#99B24C",
-  "naranja-senal-hover": "#C9510E",
+  "naranja-senal-hover": "#C04D0D",
   "amarillo-sol-hover": "#E6BD46",
   focus: "#E45C10",
 } as const;
@@ -157,6 +160,9 @@ export const pairs: Pair[] = [
   { label: "Verde Profundo sobre Amarillo Sol", fg: "#0E4C4B", bg: "#FACD4C", level: "AA", origen: "brandbook" },
   { label: "Verde Profundo sobre blanco", fg: "#0E4C4B", bg: "#FFFFFF", level: "AAA", origen: "propuesta" },
   { label: "Naranja Señal sobre Crema", fg: "#E45C10", bg: "#F4F4F4", level: "AA grande", origen: "propuesta" },
+  { label: "Blanco sobre Naranja Señal", fg: "#FFFFFF", bg: "#E45C10", level: "AA grande", origen: "propuesta" },
+  { label: "Blanco sobre Naranja Señal de interacción (chips con texto chico)", fg: "#FFFFFF", bg: "#C04D0D", level: "AA", origen: "propuesta" },
+  { label: "Amarillo Sol sobre Verde Profundo", fg: "#FACD4C", bg: "#0E4C4B", level: "AA", origen: "propuesta" },
   { label: "Neutro 600 sobre Crema", fg: neutrals["600"], bg: "#F4F4F4", level: "AA", origen: "propuesta" },
   { label: "Neutro 700 sobre Crema", fg: neutrals["700"], bg: "#F4F4F4", level: "AA", origen: "propuesta" },
   { label: "Error sobre Crema", fg: states.error.ink, bg: "#F4F4F4", level: "AA", origen: "propuesta" },
@@ -202,7 +208,7 @@ export const typeScale: TypeStyle[] = [
   { token: "lead", name: "Entrada", family: "text", weight: 300, size: 22, lineHeight: 1.5, tracking: "0", origen: "propuesta" },
   { token: "body", name: "Apoyo / cuerpo", family: "text", weight: 400, size: 16, social: 28, lineHeight: 1.6, tracking: "0.02em", origen: "brandbook" },
   { token: "small", name: "Nota", family: "text", weight: 400, size: 13, lineHeight: 1.5, tracking: "0.02em", origen: "propuesta" },
-  { token: "eyebrow", name: "Antetítulo", family: "text", weight: 600, size: 16, social: 32, lineHeight: 1.2, tracking: "0.25em", uppercase: true, origen: "brandbook" },
+  { token: "eyebrow", name: "Antetítulo", family: "text", weight: 600, size: 16, social: 32, lineHeight: 1.2, tracking: "0.2em", uppercase: true, origen: "brandbook" },
   { token: "label", name: "Antetítulo de interfaz", family: "text", weight: 600, size: 13, lineHeight: 1.3, tracking: "0.25em", uppercase: true, origen: "propuesta" },
   { token: "pill", name: "Píldora", family: "text", weight: 500, size: 14, lineHeight: 1.2, tracking: "0.03em", origen: "brandbook" },
   { token: "button", name: "Botón", family: "text", weight: 700, size: 16, social: 34, lineHeight: 1, tracking: "0.2em", uppercase: true, origen: "brandbook" },

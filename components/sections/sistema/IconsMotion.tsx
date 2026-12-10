@@ -161,7 +161,7 @@ export function MotionSection() {
         ))}
       </div>
       <div className={s.center}>
-        <Button variant="brote" icon="flecha-derecha" onClick={() => setRun((r) => r + 1)}>
+        <Button variant="contorno" icon="flecha-derecha" onClick={() => setRun((r) => r + 1)}>
           Reproducir curvas
         </Button>
       </div>
@@ -190,14 +190,14 @@ export function MotionSection() {
           <div className={s.patternStage} key={titleKey}>
             <Title as="p" size="h3" text="Vive hoy en tu ho[g]ar." />
           </div>
-          <p className="small">Palabras desde una máscara (700 ms, salida suave, 60 ms entre palabras). La letra en Gatyhare entra 450 ms después con un rebote corto.</p>
+          <p className="small">Palabras desde una máscara (700 ms, salida suave, 60 ms entre palabras). La letra en Gatyhare entra con su palabra, sin animación aparte (v3.1).</p>
           <Button variant="contorno" size="sm" onClick={() => setTitleKey((k) => k + 1)}>
             Repetir
           </Button>
         </div>
         <div className={s.pattern}>
-          <p className="eyebrow">Patrón · ruta con scroll</p>
-          <p className="small">La línea se dibuja ligada al scroll (pathLength) y cada nodo se enciende al pasar. Es el hilo de este sitio: el índice lateral, «En ruta» y el pie.</p>
+          <p className="eyebrow">Patrón · ruta de nodo a nodo</p>
+          <p className="small">Al entrar en pantalla, la línea se dibuja completa de un nodo al siguiente (1.6 s, curva de ruta) y cada nodo se enciende cuando la línea llega a él. Nunca se queda a medio camino. Solo una sección fija que narra con el scroll, como «En ruta», la liga al scroll. Con títulos, el número del nodo va en George al tamaño del título.</p>
           <p className="eyebrow">Patrón · transición de página</p>
           <p className="small">Un panel Verde Profundo sube con la curva de ruta (750 ms), muestra el isotipo, navega y sale por arriba. El contenido nuevo se anima cuando el panel se retira.</p>
           <p className="eyebrow">Patrón · scroll suave</p>

@@ -8,10 +8,18 @@ Estrategia, identidad visual, sistema de diseño y recursos de la nueva marca de
 [`DESIGN.md`](DESIGN.md): ahí están las reglas de color, tipografía, la ruta, formatos y voz.
 Los valores exactos están en `public/tokens/`.
 
-> **Estado: v3.0.** Nueva identidad completa (logo, color, tipografía y concepto «En ruta»),
+> **Estado: v3.1.** Nueva identidad completa (logo, color, tipografía y concepto «En ruta»),
 > basada en el *Brandbook Casa 01 v1.0* del 3 de diciembre de 2026. Lo que el brandbook no
 > define (neutros, estados, componentes de producto, iconografía y movimiento) está
 > marcado como **Propuesta** en el sitio y queda pendiente de aprobación.
+>
+> **v3.1 (10 dic 2026)** alinea el sistema con la landing aprobada por la gerencia
+> ([landing-prototipos](https://github.com/casa01-mx/landing-prototipos)): la acción principal
+> pasa a Amarillo Sol sobre cualquier fondo; Naranja Señal queda como señal (antetítulos, chips,
+> la ruta sobre claro); chips con texto chico sobre `#C04D0D`; antetítulos a +200; la ruta se
+> dibuja completa de nodo a nodo al entrar en pantalla; la letra en Gatyhare entra con su
+> palabra; velo plano o sombra de texto suave para texto sobre foto; patrones de landing
+> (navegación, hero, tarjetas de programa, WhatsApp). Detalle en [`DESIGN.md`](DESIGN.md).
 
 El sitio está en `noindex` y no se enlaza desde ningún lado: solo llega quien tenga el
 enlace. Hoy vive en el team de Vercel de Toperty de forma temporal, hasta que exista el
@@ -45,8 +53,8 @@ Navegables, con datos ficticios y sin guardar nada. Cada vista tiene su URL (`#v
 | **Verde Profundo** (principal, 55 %) | `#0E4C4B` |
 | **Crema** (fondo claro, 30 %) | `#F4F4F4` |
 | **Verde Brote** (avance, 8 %) | `#AAC655` |
-| **Naranja Señal** (acción, 5 %) | `#E45C10` |
-| **Amarillo Sol** (acento puntual) | `#FACD4C` |
+| **Naranja Señal** (señal, 5 %) | `#E45C10` |
+| **Amarillo Sol** (acción: botones, 2 %) | `#FACD4C` |
 | **Títulos** | George Sans Geometric SemiBold Italic |
 | **Letra intervenida** | Gatyhare Bold, una sola letra por título |
 | **Texto** | Poppins |
@@ -136,9 +144,14 @@ Toperty; conviene esperar a que exista el team de Casa 01.
 - **Tipografías:** la licencia web de George Sans Geometric y Gatyhare está confirmada.
   Los archivos no se ofrecen como descarga; si se quiere distribuir a proveedores,
   confirmar la licencia de redistribución.
-- **Botones naranja en web:** Crema sobre Naranja Señal da 3.3:1 (solo AA para texto
-  grande). Usar tamaño grande o preferir Verde Profundo para la acción principal.
-- **Historial:** la v2 (Barro y Tinta) está en el commit `78c2582`; la v1, en `6144628`.
+- **Contenido de la landing contra la guía de voz** (textos finales de Quiiven aprobados; no se
+  tocaron): el antetítulo «Tu casa con renta con opción a compra» usa «casa» fuera del logo, y la
+  etiqueta «Si todavía no tienes enganche» roza «sin enganche» a secas. Además el paso «Hazla
+  tuya» dice «70 cuotas» y la base de conocimiento habla de hasta 60 meses.
+- **Formularios y portales** mantienen la acción en Verde Profundo (tema de producto). Si la
+  gerencia quiere el amarillo también en el formulario de aplicación, hay que cambiarlo en
+  `application-form-casa01`.
+- **Historial:** la v3.0 está en el commit `231c38a`; la v2 (Barro y Tinta), en `78c2582`; la v1, en `6144628`.
 
 ## Derechos
 

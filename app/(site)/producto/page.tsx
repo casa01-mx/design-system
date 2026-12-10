@@ -222,7 +222,7 @@ export default function Producto() {
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              <Button href={a.href} variant="brote" size="sm" icon="flecha-diagonal" target="_blank" rel="noopener">
+              <Button href={a.href} variant="amarillo" size="sm" icon="flecha-diagonal" target="_blank" rel="noopener">
                 Abrir
               </Button>
             </Reveal>

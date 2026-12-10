@@ -44,7 +44,6 @@ export function RutaSection() {
             d={D}
             viewBox="0 0 900 640"
             stroke={11}
-            offset={["start 80%", "end 55%"]}
             className={s.rutaSvg}
             nodes={[{ at: 0, label: "1" }, { at: 0.5, label: "2" }, { at: 1, arrow: true }]}
           />

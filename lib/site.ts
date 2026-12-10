@@ -4,7 +4,7 @@ export const SITE = {
   name: "Casa 01",
   title: "Casa 01 · Manual de marca y sistema de diseño",
   brandbookVersion: "1.0",
-  systemVersion: "3.0",
+  systemVersion: "3.1",
   updated: "Diciembre 2026",
 };
 

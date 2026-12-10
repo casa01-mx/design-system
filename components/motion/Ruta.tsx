@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue, type UseScrollOptions } from "motion/react";
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { EASE_RUTA } from "@/lib/ease";
 
 export interface RutaNode {
   /** Posición a lo largo del trazo, de 0 a 1. */
@@ -19,25 +20,36 @@ interface RutaProps {
   /** Grosor del trazo en unidades del viewBox. El nodo mide 6 veces el grosor. */
   stroke?: number;
   className?: string;
-  /** Progreso externo (0–1). Si no se pasa, se liga al scroll del propio SVG. */
+  /**
+   * Progreso externo (0–1), para secciones fijas que narran con el scroll (como «En ruta»).
+   * Si no se pasa, la ruta se dibuja completa al entrar en pantalla.
+   */
   progress?: MotionValue<number>;
-  offset?: UseScrollOptions["offset"];
+  /** Segundos que tarda en dibujarse al entrar en pantalla. */
+  duration?: number;
   style?: React.CSSProperties;
 }
 
 /**
- * La ruta: línea continua de grosor constante que se dibuja con el scroll y
- * enciende sus nodos (máximo cinco) al pasar por ellos.
+ * La ruta: línea continua de grosor constante que enciende sus nodos (máximo cinco) al pasar.
+ * Al entrar en pantalla se dibuja completa, de un nodo al otro: nunca se queda a medio camino
+ * (v3.1). Con `progress` externo sigue a la sección que narra con el scroll.
  */
-export function Ruta({ d, viewBox, nodes = [], stroke = 4, className, progress, offset, style }: RutaProps) {
+export function Ruta({ d, viewBox, nodes = [], stroke = 4, className, progress, duration = 1.6, style }: RutaProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
-  const { scrollYProgress } = useScroll({ target: svgRef as unknown as React.RefObject<HTMLElement>, offset: offset ?? ["start 85%", "end 50%"] });
   const reduce = useReducedMotion() ?? false;
+  const seen = useInView(svgRef, { once: true, margin: "0px 0px -15% 0px" });
+  const own = useMotionValue(0);
+  useEffect(() => {
+    if (progress) return;
+    if (reduce) return own.set(1);
+    if (!seen) return;
+    const a = animate(own, 1, { duration, ease: EASE_RUTA });
+    return () => a.stop();
+  }, [seen, reduce, progress, own, duration]);
   const full = useMotionValue(1);
-  const raw = progress ?? scrollYProgress;
-  const smooth = useSpring(raw, { stiffness: 140, damping: 32, restDelta: 0.0005 });
-  const p = reduce && !progress ? full : smooth;
+  const p = reduce && !progress ? full : (progress ?? own);
   const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
 
   useEffect(() => {

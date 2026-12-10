@@ -147,8 +147,9 @@ export function ColorSection() {
       <ol className={s.rules}>
         {[
           "Cada pieza parte de un fondo: Verde Profundo, Crema o fotografía.",
-          "Máximo dos acentos. Sobre Verde Profundo, Verde Brote; sobre foto o fondo claro, Naranja Señal.",
-          "Los botones van en Verde Brote, Verde Profundo, Naranja Señal o Amarillo Sol.",
+          "La acción principal va en Amarillo Sol con texto Verde Profundo, sobre cualquier fondo (v3.1).",
+          "Acentos por fondo: sobre claro, Naranja Señal (antetítulos, chips, la ruta); sobre Verde Profundo, Verde Brote para la ruta y Amarillo Sol para resaltar; sobre foto con velo, Amarillo Sol.",
+          "Máximo dos acentos por pieza, contando el amarillo de la acción.",
         ].map((r, i) => (
           <Reveal as="li" key={r} delay={i * 0.08}>
             <span className={s.ruleN}>{i + 1}</span>

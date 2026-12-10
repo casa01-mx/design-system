@@ -10,7 +10,7 @@ export default function NotFound() {
         <p className="lead muted" style={{ maxWidth: "40ch" }}>
           Esta página no existe o cambió de dirección. Vuelve al inicio y retoma el camino.
         </p>
-        <Button href="/" variant="brote" icon="flecha-derecha">
+        <Button href="/" variant="amarillo" icon="flecha-derecha">
           Volver al inicio
         </Button>
       </div>

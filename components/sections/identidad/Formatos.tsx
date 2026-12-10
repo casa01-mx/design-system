@@ -133,7 +133,7 @@ export function AppsSection() {
 }
 
 const NO = [
-  "Degradados, sombras, ilustración 3D o collage",
+  "Degradados, sombras en componentes, ilustración 3D o collage",
   "Más de dos acentos por pieza",
   "Emojis dentro del diseño",
   "Cifras gigantes como protagonista",

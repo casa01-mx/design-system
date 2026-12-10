@@ -21,10 +21,12 @@ type AsLink = Common & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" 
 
 /**
  * Botón píldora, Poppins Bold +200 en mayúsculas (brandbook pág. 28).
- * Va en Verde Brote, Verde Profundo, Naranja Señal o Amarillo Sol; «contorno» es propuesta.
+ * v3.1: la acción principal va en Amarillo Sol con texto Verde Profundo, sobre cualquier fondo.
+ * Secundario: Verde Profundo sobre claro; contorno sobre oscuro o foto.
+ * «brote» y «naranja» se conservan por compatibilidad, pero ya no se usan como fondo de botón.
  */
 export function Button(props: AsButton | AsLink) {
-  const { variant = "profundo", size = "md", icon, children, className, ...rest } = props;
+  const { variant = "amarillo", size = "md", icon, children, className, ...rest } = props;
   const cls = [styles.button, styles[variant], styles[size], className].filter(Boolean).join(" ");
   const inner = (
     <>

@@ -105,7 +105,7 @@ function Simulador() {
             message={`Pedimos desde ${formatMXN(DATOS.ingresoMinimo)} MXN mensuales; hoy suman ${formatMXN(r.total)}. Puedes sumar a un segundo participante.`}
           />
         )}
-        <Button variant="profundo" icon="flecha-derecha" disabled={!r.cumple}>
+        <Button variant="amarillo" icon="flecha-derecha" disabled={!r.cumple}>
           Quiero que evalúen mi caso
         </Button>
       </div>
@@ -146,8 +146,8 @@ export function ProductSection() {
               <span>Viviendas</span>
               <span>Preguntas</span>
             </div>
-            <Button variant="brote" size="sm">
-              Escríbenos
+            <Button variant="amarillo" size="sm">
+              Aplica ahora
             </Button>
           </div>
           <div className={s.landingBody}>

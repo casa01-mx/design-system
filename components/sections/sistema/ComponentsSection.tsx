@@ -111,35 +111,42 @@ export function ComponentsSection() {
           name="Botón"
           origin="brandbook"
           rules={[
-            "Píldora, Poppins Bold +200 en mayúsculas.",
-            "Verde Brote, Verde Profundo, Naranja Señal o Amarillo Sol. El contorno es propuesta.",
-            "Verbo claro: «Simula tu caso», «Escríbenos». Uno principal por vista.",
+            "Píldora, Poppins Bold +200 en mayúsculas (+130 en pantallas de menos de 400 px).",
+            "Acción principal en Amarillo Sol con texto Verde Profundo, sobre cualquier fondo (v3.1).",
+            "Secundario: Verde Profundo sobre claro; blanco o contorno sobre foto u oscuro; o enlace subrayado.",
+            "Verbo claro: «Aplica ahora», «Simula tu cuota». Uno principal por vista.",
           ]}
           wide
         >
           <div className={s.row}>
-            <Button variant="brote">Conoce más</Button>
-            <Button variant="profundo" icon="simulador">Simula tu caso</Button>
-            <Button variant="naranja" size="lg">Escríbenos</Button>
-            <Button variant="amarillo">Quiero saber más</Button>
+            <Button variant="amarillo" size="lg" icon="flecha-derecha">Aplica ahora</Button>
+            <Button variant="profundo" icon="simulador">Simula tu cuota</Button>
             <Button variant="contorno" icon="flecha-derecha">Ver requisitos</Button>
           </div>
           <div className={s.row}>
-            <Button variant="profundo" size="sm">Pequeño</Button>
-            <Button variant="profundo">Mediano</Button>
-            <Button variant="profundo" size="lg">Grande</Button>
-            <Button variant="profundo" disabled>Deshabilitado</Button>
+            <Button variant="amarillo" size="sm">Pequeño</Button>
+            <Button variant="amarillo">Mediano</Button>
+            <Button variant="amarillo" size="lg">Grande</Button>
+            <Button variant="amarillo" disabled>Deshabilitado</Button>
           </div>
         </Spec>
 
-        <Spec name="Botón sobre oscuro" origin="brandbook" rules={["Sobre Verde Profundo, la acción va en Verde Brote."]} theme="dark">
+        <Spec name="Botón sobre oscuro" origin="propuesta" rules={["Sobre Verde Profundo, la acción también va en Amarillo Sol (6.4:1).", "El secundario va en contorno."]} theme="dark">
           <div className={s.row}>
-            <Button variant="brote" icon="flecha-derecha">Conoce más</Button>
+            <Button variant="amarillo" icon="flecha-derecha">Aplica ahora</Button>
             <Button variant="contorno">Escríbenos</Button>
           </div>
         </Spec>
 
-        <Spec name="Etiqueta" origin="brandbook" rules={["Poppins Medium. Marca un camino, un dato o un estado.", "Máximo dos por bloque."]}>
+        <Spec
+          name="Etiqueta"
+          origin="brandbook"
+          rules={[
+            "Poppins Medium. Marca un camino, un dato o un estado. Máximo dos por bloque.",
+            "Chip de valor (v3.1): Naranja Señal de interacción con texto blanco, SemiBold (4.9:1).",
+            "Sobre Verde Profundo, lo que se resalta va en Amarillo Sol.",
+          ]}
+        >
           <div className={s.row}>
             <Pill variant="naranja">Dos caminos,</Pill>
             <Pill variant="brote">Si ya tienes el 10 %</Pill>
